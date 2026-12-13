@@ -87,6 +87,12 @@ td input{font-size:10pt;padding:3px}
 .footer__links a{margin-right:15px;color:var(--ac)}
 .footer__copyright{margin:8px 0}.footer__disclaimer{color:var(--mu);font-size:9pt;line-height:12pt}
 .mu{color:var(--mu)}
+details{border:1px solid var(--bd);border-radius:10px;margin:8px 15px;background:var(--alt)}
+summary{padding:10px 14px;cursor:pointer;font-weight:bold;color:var(--ac)}
+details>div{padding:0 14px 12px}
+details ol,details ul{padding-left:22px;margin:6px 0}
+details li{margin:5px 0}
+code{background:var(--head);padding:1px 5px;border-radius:5px;font-size:10.5pt}
 /* layout polish */
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);box-shadow:0 2px 10px rgba(0,0,0,.08)}
 section{box-shadow:0 1px 4px rgba(0,0,0,.06)}
@@ -101,12 +107,132 @@ section{box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .pkg .chip{transition:transform .12s,box-shadow .12s}
 .pkg .chip:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.12)}
 .bar{backdrop-filter:blur(6px)}
+.langs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.langs .chip{padding:3px 11px;font-size:10.5pt}
+.warn{background:rgba(255,200,0,.18);border:1px solid var(--warn);border-radius:10px;padding:10px 14px;margin:10px 0}
+#t-help td,#t-help th{white-space:normal;vertical-align:top;text-align:left;padding:5px 7px;font-size:10.5pt}
+section>.warn{margin-left:15px;margin-right:15px}
+.brand{display:flex;align-items:center;gap:14px;text-align:left;flex-wrap:wrap}
+.brand #logo{width:60px;height:60px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.18);object-fit:cover}
+.brand h1{text-align:left;margin:0;font-size:22pt;line-height:26pt}
+.brand .mu{text-align:left}
+.brand #theme{margin-left:auto;padding:6px 12px;font-size:14pt;line-height:16pt}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.tool{text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;cursor:pointer;font:inherit;color:var(--tx)}
+.tool:hover{border-color:var(--ac);box-shadow:0 0 6px var(--glow)}
+.tool b{display:block;color:var(--ac);font-size:13pt;margin-bottom:4px}.tool span{color:var(--mu);font-size:10.5pt;line-height:14pt}
+.crumb{max-width:1180px;margin:-8px auto 12px;padding:0 14px;color:var(--mu);font-size:10.5pt}.crumb a{color:var(--ac);cursor:pointer}.crumb a:hover{text-decoration:underline}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac);vertical-align:middle;padding:0}
+#pxp{background:var(--alt);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:8px 0}
+#pxp b{display:block;margin:6px 0;color:var(--ac)}
 @media(max-width:700px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}nav button{white-space:nowrap;padding:9px 11px;font-size:11pt}header h1{font-size:19pt;line-height:23pt}.pkg{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));max-height:300px}.pkg .chip{font-size:9pt;line-height:12pt}.pkg .chip .av,.pkg .chip img{width:42px;height:42px}#pfields{grid-template-columns:1fr}.nums input{width:calc(25% - 6px);min-width:56px}.sum b{font-size:16pt;line-height:20pt}section>h2{font-size:14pt;padding:9px 12px}.phn{font-size:13pt}main{padding:0 6px}.b{padding:8px 12px}}
 </style></head><body>
-<header><h1>Plants vs. Zombies 2 — Free Editors</h1><div class="mu">Unofficial fan tool · free · runs in your browser</div></header>
+<header><div class="brand"><img id="logo" alt="Site icon" width="60" height="60" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" title="Drop an image here to change the icon (double-click to reset)"><div><h1>Plants vs. Zombies 2 — Free Editors</h1><div class="mu">Unofficial fan tool · free · runs in your browser</div></div><button class="b" id="theme" title="Light / dark mode" aria-label="Toggle light or dark mode">◐</button></div></header>
 <nav id="nav"></nav>
 <main>
-<div id="t-conv">
+<div id="t-home" class="hide"></div>
+<div id="t-codes" class="hide"></div>
+<div id="t-help" class="hide">
+<section><h2>Tutorial: how to use every tool</h2>
+<p class="mu">Everything runs in your browser. Your files are never uploaded. Open a section below.</p>
+<div class="warn"><b>Not for iPhone or iOS.</b> You cannot put edited files into the game on an iPhone or iPad, because iOS does not let you open a game's files in the Files app. This site is for Android and PC.</div>
+<details open><summary>Start here: the 5-step workflow</summary><div>
+<ol>
+<li><b>Get the game file</b> you want to change, for example <code>PlantLevels.rton</code>. Public modding guides say these live in the game's CDN folder, or inside the OBB (see "Where to put files").</li>
+<li>Open the <b>RTON ⇄ JSON</b> tab, press <b>Choose file</b>, pick the file, press <b>Convert</b>. The JSON appears in the box.</li>
+<li>Press <b>Edit this JSON in</b> and pick the editor (Plant, Shop, Level, Quest or Zombie).</li>
+<li>Make your changes, then press the green <b>Download</b> button at the bottom.</li>
+<li><b>Put the file back</b> in the same place, replacing the original (keep a backup copy), then restart the game.</li>
+</ol>
+<p class="mu">Without a file the editors open on a <b>starter template</b>. Starter numbers are placeholders, not the game's real stats, so a file made from a starter will probably not work in the game. Always start from your own converted file.</p>
+</div></details>
+<details open><summary>Where each file goes (Files app paths)</summary><div>
+<div class="warn"><b>Not for iPhone or iOS.</b> iPhones and iPads keep a game's files in a protected area that the Files app cannot open, so edited files cannot be put into Plants vs. Zombies 2 there. Use an Android phone or a PC. (The editors still open in an iPhone browser, but you cannot use the results in the game.)</div>
+<p>On Android, open your file manager (the <b>Files</b> app) and follow the path. Paths come from public mod guides and change with the game version and device, so check the guide for your build. Always copy the original file somewhere safe first, then use the same file name.</p>
+<div style="overflow-x:auto"><table><tr><th>File</th><th>What it changes</th><th>Where it goes</th></tr>
+<tr><td>PlantLevels.rton</td><td>Plant stats by level</td><td>Files › Android › data › <i>game folder</i> › files › No_Backup › CDN.<i>version</i></td></tr>
+<tr><td>PlantProperties.rton</td><td>Plant base properties</td><td>Same CDN folder</td></tr>
+<tr><td>PlantPowerUps.rton</td><td>Plant Food upgrades</td><td>Same CDN folder</td></tr>
+<tr><td>PlantMastery.rton</td><td>Mastery costs</td><td>Same CDN folder</td></tr>
+<tr><td>Level files (for example egypt1.rton)</td><td>Levels</td><td>CDN folder › <code>LEVELS</code> (create the folder if it is missing)</td></tr>
+<tr><td>Shop, Quest/Event and Zombie files</td><td>Shop, events, zombies</td><td><b>Not verified.</b> The public guides I found do not say. Try the same CDN folder and test one file at a time.</td></tr>
+</table></div>
+<p class="mu"><i>game folder</i> is <code>com.ea.game.pvz2_row</code> for the stock game and <code>com.ea.game.pvz2_rfl</code> for the Reflourished mod. <i>version</i> is the number in your CDN folder name, such as <code>CDN.9.4</code>. If your game is not on Android, follow the mod's own guide.</p>
+</div></details>
+<details><summary>More notes on where files go</summary><div>
+<p>These locations come from public mod guides and change with the game version and device, so check the guide for your exact build. Always copy the original file somewhere safe first.</p>
+<ul>
+<li><b>CDN folder:</b> edited <code>.rton</code> files go in the game's CDN folder, named like <code>CDN.9.4</code> (the number depends on the version). One Android mod guide gives: <code>Android › data › com.ea.game.pvz2_rfl › files › No_Backup › CDN.9.4</code>. The app folder name differs between the stock game and mods.</li>
+<li><b>Levels:</b> level files go in a folder called <code>LEVELS</code> (or <code>levels</code>) inside the CDN folder. Create it if it does not exist.</li>
+<li><b>Replace, don't add:</b> keep the same file name as the original so the game picks it up.</li>
+<li><b>OBB:</b> files can also be stored inside the game's main <code>.obb</code> (Android › obb › your game's folder). This site cannot unpack or repack an OBB. Guides use tools such as QuickBMS or PopStudio to extract <code>.rton</code> files; use the <b>OBB / Batch</b> tab to convert many extracted files at once.</li>
+<li>On newer Android versions some file managers cannot open <code>Android/data</code>; use one that can, or a computer.</li>
+<li>If the game crashes or shows nothing after a change, put the original file back.</li>
+</ul>
+</div></details>
+<details><summary>RTON ⇄ JSON converter</summary><div>
+<ul>
+<li><b>RTON → JSON:</b> choose the file, press Convert, then Download JSON to keep it.</li>
+<li><b>JSON → RTON:</b> choose a JSON file and press Convert, or paste JSON into the box and press <b>Paste → RTON</b>.</li>
+<li>The row <b>Edit this JSON in</b> sends the JSON to an editor without any extra file picking.</li>
+</ul></div></details>
+<details><summary>Plant Editor</summary><div>
+<ul>
+<li><b>File tabs:</b> PlantLevels, PlantProperties, PlantPowerUps, PlantMastery. Each keeps its own data.</li>
+<li><b>Plant list:</b> tiles go from early plants to late ones. Search by plant name or code name. Filters: All, Changed, 10/15/20 levels. Tap a plant to open its own page.</li>
+<li><b>Plant page:</b> use <b>Prev / Next</b> to move between plants and <b>All plants</b> to go back. Views: <b>Cards</b>, <b>By level</b> (one level at a time) and <b>Table</b> (all levels).</li>
+<li>Changed values turn <b>yellow</b>. <b>Undo</b> steps back. <b>Compare with original</b> lists every change.</li>
+<li><b>Bulk edit:</b> type part of a stat name (such as <code>cost</code> or <code>damage</code>), choose Set / Add / Subtract / Multiply / Divide / Spread evenly, type the number, optionally a level range, pick this plant or all plants, press Apply.</li>
+<li><b>Free &amp; instant</b> (on the list page) sets sun cost and seed-packet recharge to 0 for all plants. Shot or attack timing is left alone on purpose, because very small values can stop plants shooting.</li>
+<li><b>Levels for this plant</b> adds or removes levels. <b>Take values from another plant</b> copies stats with the same name. <b>Add a stat</b> creates a new row of values.</li>
+<li><b>Add a plant</b> searches the list, or type a code name to add one that is missing. Drop image files named like <code>peashooter.png</code> onto the page to show pictures.</li>
+<li><b>PlantProperties → Projectile and Water panel:</b> on a plant's page in the PlantProperties tab, the panel lists any field that points to a projectile type and any true/false field with "water" or "aquatic" in its name. Edit the projectile name, tick or untick the water box, or add a field of your own. The real field names are not documented, so use the names already in your file when there are any.</li>
+</ul></div></details>
+<details><summary>Shop Editor</summary><div>
+<ul>
+<li>Pick a list: Plants, Upgrade, Gem, Coin or Zen. Edit each entry's fields. Price fields are <code>CurrencyType</code> (gem or coin) and <code>CurrencyRequired</code>.</li>
+<li><b>Add a plant to the shop</b> adds a gem-priced plant. <b>Add gems</b> makes a gem pack; choose its price, or use the free buttons.</li>
+<li><b>Bulk:</b> make all free, set a price, multiply prices, or change currency for the current list.</li>
+<li>This layout comes from a fan port's documented shop file. The real game's shop file may be different, so convert your own file first.</li>
+</ul></div></details>
+<details><summary>Level Editor</summary><div>
+<ul>
+<li>The <b>Preset plants</b> list at the top is the seed bank. Use <b>Add plant</b> to search and add plants.</li>
+<li>Pick any other entry (waves, zombies, lawn) from the tiles and edit its values. <b>Search values</b> narrows long lists.</li>
+<li><b>Duplicate entry</b> copies the selected entry (then rename its alias). <b>Delete entry</b> removes it. <b>Raw JSON</b> lets you edit one entry as text.</li>
+</ul></div></details>
+<details><summary>Quest / Event Editor</summary><div>
+<ul>
+<li>Pick an entry and edit rewards, dates and counts. To type a plant code name, click a text field first, then tap the plant.</li>
+<li>I could not verify the real event file layout, so this editor is generic. Convert your own file and use <b>Edit this JSON in</b>.</li>
+</ul></div></details>
+<details><summary>Zombie Editor</summary><div>
+<ul>
+<li>Pick a zombie and edit its values. Only a few zombie code names are built in; type any other code name in <b>Add a zombie</b>.</li>
+<li>For real stats, convert your own zombie file and send it here.</li>
+</ul></div></details>
+<details><summary>OBB / Batch</summary><div>
+<ul>
+<li><b>Batch converter:</b> choose many <code>.rton</code> and/or <code>.json</code> files at once. You get one zip with every converted file.</li>
+<li>OBB archives cannot be opened here. Extract them first with a tool from a public guide (for example QuickBMS), convert the files, then put them back as described above.</li>
+</ul></div></details>
+<details><summary>Home, Codes, Chart, dark mode and your own site icon</summary><div>
+<ul>
+<li><b>Home</b> lists every tool. <b>Codes</b> lets you search plant and zombie code names and copy them with one tap.</li>
+<li><b>Chart</b> view (on a plant's page) draws each per-level stat as a line, so you can see how it grows.</li>
+<li>The <b>◐</b> button switches between light and dark mode.</li>
+<li>Drop any image onto the logo at the top to use it as the site icon. Double-click the logo to go back to the default. It is saved on this device only.</li>
+</ul></div></details>
+<details><summary>Downloads and troubleshooting</summary><div>
+<ul>
+<li><b>Inside the Claude app</b> the page may only save certain file types, so an <code>.rton</code> arrives as a zip (for example <code>PlantLevels.zip</code>). Unzip it to get the real <code>.rton</code>. On the standalone site (opened from your own folder or GitHub Pages) it downloads as a normal <code>.rton</code>.</li>
+<li><b>"Downloads are not available":</b> open the page in claude.ai while signed in.</li>
+<li><b>The game rejects or ignores the file:</b> restore your backup. Make sure the file came from your own converted game file, not a starter template.</li>
+<li><b>A plant is missing from the list:</b> type its code name in the search box and use the "Use as a code name" button.</li>
+<li>The tools write numbers in a fixed way (whole numbers as integers, decimals as 32-bit floats). Whether the game accepts every saved file is untested, so test one change at a time.</li>
+</ul></div></details>
+</section></div>
+<div id="t-conv" class="hide">
 <section><h2>RTON ⇄ JSON converter</h2>
 <div class="row"><span>RTON/DAT → JSON:</span><input type="file" id="fr"><button class="b" id="r2j">Convert</button></div>
 <div class="row"><span>JSON → RTON:</span><input type="file" id="fj"><button class="b" id="j2r">Convert</button></div>
@@ -282,6 +408,7 @@ function scan(o,path,out,name){
  const nm=typeof o.Name==='string'?o.Name:typeof o.StatName==='string'?o.StatName:typeof o.Type==='string'?o.Type:name;
  for(const k of Object.keys(o)){const v=o[k],p=path.concat(k);
   if(typeof v==='number')out.push({o,k,p,nm});
+  else if(typeof v==='boolean')out.push({o,k,p,nm,str:1,bool:1});
   else if(typeof v==='string'&&!Array.isArray(o))out.push({o,k,p,nm,str:1});
   else if(Array.isArray(v)&&v.length&&v.every(x=>typeof x==='number'))out.push({o,k,p,nm,arr:1});
   else if(v&&typeof v==='object')scan(v,p,out,nm);}
@@ -444,7 +571,7 @@ picker($('tk'));
 $('bo').innerHTML='<option value="set">Set for all</option><option value="add">Add</option><option value="sub">Subtract</option><option value="mul">Multiply by</option><option value="div">Divide by</option><option value="spr">Spread evenly to\u2026</option>';
 $('bv').insertAdjacentHTML('afterend',' levels <input id="lf" type="number" min="1" placeholder="1" style="width:58px"> to <input id="lt" type="number" min="1" placeholder="all" style="width:58px">');
 function bar(){$('pft').innerHTML=FN.map(f=>chipH(f,f===cur,'f')).join('');
- $('pvt').innerHTML=[['cards','Cards'],['level','By level'],['table','Table']].map(([v,t])=>chipH(t,v===VW,'v',v)).join('');
+ $('pvt').innerHTML=[['cards','Cards'],['level','By level'],['table','Table'],['chart','Chart']].map(([v,t])=>chipH(t,v===VW,'v',v)).join('');
  $('plf').innerHTML=[['all','All plants'],['chg','Changed'],['10','10 lvl'],['15','15 lvl'],['20','20 lvl']].map(([v,t])=>chipH(t,v===PF,'p',v)).join('');
  $('plv').style.display=VW==='level'?'':'none';$('pdr').textContent='Download '+cur+'.rton';$('pdj').textContent='Download JSON'}
 function fillPlants(){const or=OR(),old=$('ps').value,N=new Map(allPlants());
@@ -453,10 +580,10 @@ function fillPlants(){const or=OR(),old=$('ps').value,N=new Map(allPlants());
  $('tk').innerHTML=P.objects.map((o,i)=>`<option value="${i}" data-code="${esc(alias(o))}">${esc(N.get(alias(o))||alias(o)||i)}</option>`).join('')}
 function switchFile(f,msg){cur=f;if(!FS[f]){const o=mkStarter(f);FS[f]={P:o,O:J(o),U:[]};msg='Starter template \u2014 placeholder values, not the game\'s real stats'}
  P=FS[f].P;pn=f;fillPlants();bar();$('pe').classList.remove('hide');render();if(msg){$('pm').textContent=msg;$('pm').className='mu'}}
-const inp1=(s,n,i)=>{const v=i===undefined?s.o[s.k]:s.o[s.k][i],a=`data-n="${n}"${i===undefined?'':` data-i="${i}"`}`;return s.str?`<input ${a} value="${esc(v)}">`:`<input type="number" step="any" ${a} value="${v}">`};
+const inp1=(s,n,i)=>{const v=i===undefined?s.o[s.k]:s.o[s.k][i],a=`data-n="${n}"${i===undefined?'':` data-i="${i}"`}`;return s.bool?`<input type="checkbox" ${a}${v?' checked':''}>`:s.str?`<input ${a} value="${esc(v)}">`:`<input type="number" step="any" ${a} value="${v}">`};
 function render(){
  const o=$('ps').options.length?P.objects[+$('ps').value]:null;
- if(!o){$('pfields').innerHTML='<p class="mu">No plants in this view.</p>';return}
+ if(!o){$('pfields').innerHTML='<p class="mu">No plants in this view.</p>';pxPanel(null);return}
  SS=[];scan(o.objdata||{},[],SS,'');$('pnl').value=lvls(o)||'';
  const r=OR().objects.find(x=>alias(x)===alias(o)),OS=[];if(r)scan(r.objdata||{},[],OS,'');const OM=new Map(OS.map(s=>[lab(s),s]));
  const q=$('pq').value.toLowerCase(),re=FL?new RegExp(FL,'i'):null;
@@ -466,12 +593,15 @@ function render(){
   h=`<div style="overflow:auto"><table><tr><th>Stat</th>${Array.from({length:mx},(_,i)=>`<th>${i+1}</th>`).join('')}</tr>`+vis.map(({s,n,t,c})=>`<tr><td${c?' class="chg"':''}>${esc(t)}</td>`+(s.arr?s.o[s.k].map((v,i)=>`<td>${inp1(s,n,i)}</td>`).join(''):`<td colspan="${mx}">${inp1(s,n)}</td>`)+'</tr>').join('')+'</table></div>'}
  else if(VW==='level'){const L=Math.max(1,+$('plv').value||1)-1;
   h=vis.filter(x=>!x.s.arr||L<x.s.o[x.s.k].length).map(({s,n,t,c})=>`<div class="f${c?' chg':''}"><label>${esc(t)}</label>${s.arr?inp1(s,n,L):inp1(s,n)}</div>`).join('')}
+ else if(VW==='chart'){h=vis.filter(x=>x.s.arr).map(({s,t})=>{const A=s.o[s.k],mn=Math.min(...A),mx=Math.max(...A),W=300,H=90,pad=8,sx=i=>pad+(A.length>1?i*(W-2*pad)/(A.length-1):(W-2*pad)/2),sy=v=>mx===mn?H/2:H-pad-(v-mn)*(H-2*pad)/(mx-mn);
+  const pts=A.map((v,i)=>`${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
+  return `<div class="f"><label>${esc(t)} <span class="mu">min ${mn} \u00b7 max ${mx}</span></label><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto"><polyline points="${pts}" fill="none" stroke="var(--ac)" stroke-width="2.5"/>${A.map((v,i)=>`<circle cx="${sx(i).toFixed(1)}" cy="${sy(v).toFixed(1)}" r="3.5" fill="var(--ac)"><title>Level ${i+1}: ${v}</title></circle>`).join('')}</svg></div>`}).join('')||'<p class="mu">No per-level stats to chart.</p>'}
  else h=vis.map(({s,n,t,c})=>`<div class="f${c?' chg':''}"><label>${esc(t)}${s.arr?` <span class="mu">(levels 1\u2013${s.o[s.k].length})</span>`:''}</label>${s.arr?`<div class="nums">${s.o[s.k].map((v,i)=>inp1(s,n,i)).join('')}</div>`:inp1(s,n)}</div>`).join('');
- $('pfields').innerHTML=h||'<p class="mu">No matching stats.</p>';
+ $('pfields').innerHTML=h||'<p class="mu">No matching stats.</p>';pxPanel(o);
 }
 $('pfields').onfocusin=()=>{DRT=false};
 $('pfields').oninput=e=>{const t=e.target,s=SS[+t.dataset.n];if(!s)return;if(!DRT){snap();DRT=true}
- const v=cl9(+t.value);if(s.arr)s.o[s.k][+t.dataset.i]=v;else s.o[s.k]=s.str?t.value:v;t.classList.add('chgi')};
+ const v=cl9(+t.value);if(s.arr)s.o[s.k][+t.dataset.i]=v;else s.o[s.k]=s.bool?t.checked:s.str?t.value:v;t.classList.add('chgi')};
 $('pft').onclick=e=>{if(e.target.dataset.f)switchFile(e.target.dataset.f)};
 $('pvt').onclick=e=>{if(e.target.dataset.v){VW=e.target.dataset.v;bar();render()}};
 $('plf').onclick=e=>{if(e.target.dataset.p){PF=e.target.dataset.p;fillPlants();bar();render()}};
@@ -588,6 +718,88 @@ $('asb').onclick=()=>{const o=P.objects[+$('ps').value],n=$('asn').value.trim();
  if(Array.isArray(d.FloatStats)){if(d.FloatStats.some(s=>s.Name===n))return toast('That stat already exists',1);d.FloatStats.push({Name:n,Values:Array(k).fill(0)})}
  else if(d[n]===undefined)d[n]=Array(k).fill(0);else return toast('That stat already exists',1);
  $('asn').value='';render()};
+let PX={pr:[],wt:[]};
+$('pfields').insertAdjacentHTML('beforebegin','<div id="pxp" class="hide"></div>');
+function pxPanel(o){const bx=$('pxp');if(cur!=='PlantProperties'||!o){bx.classList.add('hide');return}
+ bx.classList.remove('hide');const L=[];scan(o.objdata||{},[],L,'');
+ const rt=/^RTID\((.+)@ProjectileTypes\)$/;
+ const pr=L.filter(s=>s.str&&!s.bool&&(rt.test(String(s.o[s.k]))||/projectile/i.test(s.k))).map(s=>Object.assign(s,{rt:rt.test(String(s.o[s.k]))}));
+ const wt=L.filter(s=>s.bool&&/water|aquatic|swim/i.test(lab(s)));
+ const known=new Set(['BananaDefault','CannonballDefault','StrawburstProjectileSmall']);
+ for(const x of P.objects){const t=[];scan(x.objdata||{},[],t,'');t.forEach(s=>{const m=rt.exec(String(s.o[s.k]));if(m)known.add(m[1])})}
+ PX={pr,wt};
+ bx.innerHTML='<b>Projectile</b>'+(pr.length?pr.map((s,i)=>{const m=rt.exec(String(s.o[s.k]));return `<div class="row"><label style="min-width:150px">${esc(lab(s))}</label><input data-pr="${i}" value="${esc(m?m[1]:s.o[s.k])}" style="flex:1;min-width:180px"></div>`}).join(''):'<p class="mu">No projectile field found on this plant.</p>')
+ +`<div class="row"><input id="pxn" value="ProjectileType" size="15" title="Field name"><input id="pxv" list="pxl" placeholder="projectile name" size="18"><datalist id="pxl">${[...known].map(k=>`<option value="${esc(k)}">`).join('')}</datalist><button class="b" id="pxa">Set projectile</button></div>`
+ +'<b>Planting in water</b>'+(wt.length?wt.map((s,i)=>`<div class="row"><label><input type="checkbox" data-wt="${i}"${s.o[s.k]?' checked':''}> ${esc(lab(s))}</label></div>`).join(''):'<p class="mu">No water field found on this plant.</p>')
+ +`<div class="row"><input id="pwn" value="CanBePlantedInWater" size="22" title="Field name"><label><input type="checkbox" id="pwc" checked> allowed</label><button class="b" id="pwa">Set water option</button></div>`
+ +'<p class="mu">Field names for these options are not publicly documented. If your file already has a projectile or water field, edit that one above; the names in the boxes are guesses.</p>';
+}
+$('pxp').onfocusin=()=>{DRT=false};
+$('pxp').oninput=e=>{const t=e.target;if(!DRT){snap();DRT=true}
+ if(t.dataset.pr!==undefined){const s=PX.pr[+t.dataset.pr];if(s)s.o[s.k]=s.rt?`RTID(${t.value}@ProjectileTypes)`:t.value}
+ else if(t.dataset.wt!==undefined){const s=PX.wt[+t.dataset.wt];if(s)s.o[s.k]=t.checked}};
+$('pxp').onclick=e=>{const id=e.target.id,o=P.objects[+$('ps').value];if(!o)return;
+ if(id==='pxa'){const f=$('pxn').value.trim(),n=$('pxv').value.trim();if(!f||!n)return toast('Type a field name and a projectile name',1);snap();(o.objdata=o.objdata||{})[f]=`RTID(${n}@ProjectileTypes)`;render()}
+ else if(id==='pwa'){const f=$('pwn').value.trim();if(!f)return toast('Type a field name',1);snap();(o.objdata=o.objdata||{})[f]=$('pwc').checked;render()}};
+// ===== pvsz2-style extras: home page, codes, breadcrumb, theme, custom icon =====
+const LOGO_SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fd35f"/><stop offset="1" stop-color="#1f7a1f"/></linearGradient></defs><rect width="128" height="128" rx="28" fill="url(#g)"/><path d="M64 100V64" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M64 68C64 45 48 32 26 32c0 23 15 36 38 36z" fill="#fff"/><path d="M64 60c0-19 13-31 38-31 0 21-15 31-38 31z" fill="#d9f7d0"/><circle cx="64" cy="108" r="6" fill="#fff"/></svg>';
+const svgURL='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(LOGO_SVG);
+function setIcon(u){$('logo').src=u;let l=document.querySelector('link[rel="icon"]');if(!l){l=document.createElement('link');l.rel='icon';document.head.append(l)}l.removeAttribute('type');l.href=u}
+{let sv=null;try{sv=localStorage.getItem('pvzLogo')}catch(_){}setIcon(sv||svgURL)}
+$('logo').addEventListener('dragover',e=>e.preventDefault());
+$('logo').addEventListener('drop',async e=>{e.preventDefault();e.stopPropagation();const f=e.dataTransfer.files[0];
+ if(f&&/^image\//.test(f.type)){const u=await shrink(f);if(u){setIcon(u);try{localStorage.setItem('pvzLogo',u)}catch(_){}toast('Icon changed. Double-click the logo to reset it.')}else toast('Could not read that image',1)}});
+$('logo').ondblclick=()=>{try{localStorage.removeItem('pvzLogo')}catch(_){}setIcon(svgURL);toast('Icon reset')};
+{let t=null;try{t=localStorage.getItem('pvzTheme')}catch(_){}if(t)document.documentElement.dataset.theme=t}
+$('theme').onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,n=dark?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('pvzTheme',n)}catch(_){}};
+const TD={help:'Step-by-step guide for every tool, including where files go',conv:'Convert RTON files to JSON and back',plant:'Edit sun cost, recharge, projectiles, water planting and more for every plant',shop:'Edit prices, gems and plants in the shop',level:'Edit seed banks, waves and level modules',quest:'Edit events, rewards and dates',zombie:'Edit zombie stats and add zombies',codes:'Search plant and zombie code names and copy them',obb:'Convert many files at once into a zip'};
+setTimeout(()=>{$('t-home').innerHTML=`<section><h2>Welcome</h2><p>Free, in-browser editors for Plants vs. Zombies 2 modding files. Your files never leave your device.</p><div class="warn"><b>Not for iPhone or iOS.</b> iOS does not let you open a game's files, so edited files cannot go into the game there. Use Android or a PC.</div><div class="sum"><div><b>${allPlants().length}</b><span>plants in the library</span></div><div><b>${ZOM.length}</b><span>zombies in the library</span></div><div><b>${tabs.length-2}</b><span>editors and tools</span></div></div><p class="mu">New here? Open the Tutorial. The built-in starter data is placeholder data: convert your own game file to edit real values.</p></section><section><h2>Editors and tools</h2><div class="tools">${tabs.filter(t=>t[0]!=='home').map(t=>`<button class="tool" data-go="${t[0]}"><b>${t[1]}</b><span>${TD[t[0]]||''}</span></button>`).join('')}</div></section>`},0);
+$('t-home').onclick=e=>{const b=e.target.closest('[data-go]');if(b)document.querySelector(`nav button[data-t="${b.dataset.go}"]`).click()};
+$('t-codes').innerHTML='<section><h2>Code names</h2><div class="row"><input id="cq" placeholder="Search plants and zombies\u2026" size="28"></div><div id="ct" style="overflow:auto"></div><p class="mu">Tap a code name to copy it. Plant codes come from a May 2024 wiki list plus names you confirmed; zombies are a short list. Both lists are incomplete.</p></section>';
+function renderCodes(){const q=$('cq').value.trim().toLowerCase(),rows=[...allPlants().map(([c,n])=>['Plant',n,c]),...ZOM.map(([c,n])=>['Zombie',n,c])].filter(r=>!q||r[1].toLowerCase().includes(q)||r[2].includes(q));
+ $('ct').innerHTML='<table><tr><th>Type</th><th>In-game name</th><th>Code name</th></tr>'+rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td><button class="chip" data-c="${esc(r[2])}">${esc(r[2])}</button></td></tr>`).join('')+'</table>'}
+$('cq').oninput=renderCodes;
+$('ct').onclick=async e=>{const c=e.target.dataset.c;if(!c)return;try{await navigator.clipboard.writeText(c);toast('Copied '+c)}catch(_){toast('Code name: '+c)}};
+$('nav').insertAdjacentHTML('afterend','<div class="crumb" id="crumb"></div>');
+function crumb(){const on=document.querySelector('nav button.on'),t=on?on.dataset.t:'home',label=on?on.textContent:'Home';let h='<a data-c="home">Home</a>';
+ if(t!=='home'){const det=t==='plant'&&!$('pdet').classList.contains('hide'),o=$('ps').options[$('ps').selectedIndex];h+=' \u203a '+(det?'<a data-c="back">'+esc(label)+'</a> \u203a '+esc(o?o.text:''):esc(label))}
+ $('crumb').innerHTML=h}
+$('crumb').onclick=e=>{const c=e.target.dataset.c;if(c==='home')document.querySelector('nav button[data-t="home"]').click();else if(c==='back')$('pback').click()};
+$('nav').addEventListener('click',e=>{if(e.target.dataset.t==='codes')renderCodes();setTimeout(crumb,0)});
+['ps'].forEach(id=>$(id).addEventListener('change',()=>setTimeout(crumb,0)));
+$('pback').addEventListener('click',()=>setTimeout(crumb,0));$('pft').addEventListener('click',()=>setTimeout(crumb,0));
+crumb();
+// ===== Languages: exact-text translation of the interface (English is the source text) =====
+const EN=[`Unofficial fan tool · free · runs in your browser`,`Home`,`Tutorial`,`Plant Editor`,`Shop Editor`,`Level Editor`,`Quest / Event Editor`,`Zombie Editor`,`Codes`,`OBB / Batch`,`Welcome`,`Editors and tools`,`Free, in-browser editors for Plants vs. Zombies 2 modding files. Your files never leave your device.`,`Not for iPhone or iOS.`,`iOS does not let you open a game's files, so edited files cannot go into the game there. Use Android or a PC.`,`plants in the library`,`zombies in the library`,`editors and tools`,`New here? Open the Tutorial. The built-in starter data is placeholder data: convert your own game file to edit real values.`,`Step-by-step guide for every tool, including where files go`,`Convert RTON files to JSON and back`,`Edit sun cost, recharge, projectiles, water planting and more for every plant`,`Edit prices, gems and plants in the shop`,`Edit seed banks, waves and level modules`,`Edit events, rewards and dates`,`Edit zombie stats and add zombies`,`Search plant and zombie code names and copy them`,`Convert many files at once into a zip`,`Reset to starter`,`All plants`,`Changed`,`Free & instant: sun cost 0 + recharge 0 (all plants)`,`Add a plant:`,`← All plants`,`‹ Prev`,`Next ›`,`Cards`,`By level`,`Table`,`Chart`,`↶ Undo`,`Compare with original`,`Apply`,`Download JSON`,`changed`,`max levels`,`Tutorial: how to use every tool`,`Start here: the 5-step workflow`,`Where each file goes (Files app paths)`,`Downloads and troubleshooting`,`File`,`What it changes`,`Where it goes`,`Find…`,`Search stats (damage, cost, sun…)`,`Code names`,`Add entry`,`iPhones and iPads keep a game's files in a protected area that the Files app cannot open, so edited files cannot be put into Plants vs. Zombies 2 there. Use an Android phone or a PC. (The editors still open in an iPhone browser, but you cannot use the results in the game.)`,`You cannot put edited files into the game on an iPhone or iPad, because iOS does not let you open a game's files in the Files app. This site is for Android and PC.`];
+const LG={
+fil:['Filipino',[`Hindi opisyal na fan tool · libre · tumatakbo sa browser mo`,`Home`,`Tutorial`,`Editor ng Halaman`,`Editor ng Tindahan`,`Editor ng Level`,`Editor ng Quest / Event`,`Editor ng Zombie`,`Mga Code`,`OBB / Batch`,`Maligayang pagdating`,`Mga editor at tool`,`Mga libreng editor sa browser para sa mga modding file ng Plants vs. Zombies 2. Hindi lumalabas sa device mo ang mga file mo.`,`Hindi para sa iPhone o iOS.`,`Hindi pinapayagan ng iOS na buksan ang mga file ng laro, kaya hindi mailalagay ang mga na-edit na file sa laro doon. Gumamit ng Android o PC.`,`halaman sa library`,`zombie sa library`,`mga editor at tool`,`Bago ka ba rito? Buksan ang Tutorial. Placeholder lang ang built-in na starter data: i-convert ang sarili mong game file para ma-edit ang totoong values.`,`Gabay na hakbang-hakbang para sa bawat tool, kasama kung saan ilalagay ang mga file`,`I-convert ang mga RTON file sa JSON at pabalik`,`I-edit ang sun cost, recharge, projectile, pagtatanim sa tubig at iba pa para sa bawat halaman`,`I-edit ang presyo, gems at halaman sa tindahan`,`I-edit ang seed bank, waves at level modules`,`I-edit ang mga event, reward at petsa`,`I-edit ang stats ng zombie at magdagdag ng zombie`,`Maghanap ng code name ng halaman at zombie at kopyahin ang mga ito`,`I-convert ang maraming file nang sabay sa isang zip`,`I-reset sa starter`,`Lahat ng halaman`,`Nabago`,`Libre at agad: sun cost 0 + recharge 0 (lahat ng halaman)`,`Magdagdag ng halaman:`,`← Lahat ng halaman`,`‹ Nakaraan`,`Susunod ›`,`Mga Card`,`Bawat level`,`Table`,`Chart`,`↶ I-undo`,`Ikumpara sa orihinal`,`I-apply`,`I-download ang JSON`,`nabago`,`max na level`,`Tutorial: paano gamitin ang bawat tool`,`Magsimula rito: ang 5 hakbang`,`Saan napupunta ang bawat file (mga path sa Files app)`,`Mga download at troubleshooting`,`File`,`Anong binabago nito`,`Saan ito ilalagay`,`Hanapin…`,`Maghanap ng stats (damage, cost, sun…)`,`Mga code name`,`Magdagdag ng entry`,`Ang mga iPhone at iPad ay nag-iimbak ng mga file ng laro sa protektadong lugar na hindi mabubuksan ng Files app, kaya hindi mailalagay ang mga na-edit na file sa Plants vs. Zombies 2 doon. Gumamit ng Android phone o PC. (Mabubuksan pa rin ang mga editor sa browser ng iPhone, pero hindi mo magagamit ang resulta sa laro.)`,`Hindi mo mailalagay ang mga na-edit na file sa laro sa iPhone o iPad, dahil hindi pinapayagan ng iOS na buksan ang mga file ng laro sa Files app. Para sa Android at PC ang site na ito.`]],
+es:['Español',[`Herramienta no oficial de fans · gratis · funciona en tu navegador`,`Inicio`,`Tutorial`,`Editor de plantas`,`Editor de tienda`,`Editor de niveles`,`Editor de misiones / eventos`,`Editor de zombis`,`Códigos`,`OBB / Lote`,`Bienvenido`,`Editores y herramientas`,`Editores gratuitos en el navegador para archivos de modding de Plants vs. Zombies 2. Tus archivos nunca salen de tu dispositivo.`,`No es para iPhone ni iOS.`,`iOS no permite abrir los archivos de un juego, así que los archivos editados no se pueden colocar en el juego. Usa Android o un PC.`,`plantas en la biblioteca`,`zombis en la biblioteca`,`editores y herramientas`,`¿Eres nuevo? Abre el Tutorial. Los datos iniciales integrados son solo de ejemplo: convierte tu propio archivo del juego para editar valores reales.`,`Guía paso a paso de cada herramienta, incluido dónde van los archivos`,`Convierte archivos RTON a JSON y viceversa`,`Edita el coste de soles, la recarga, los proyectiles, la plantación en agua y más de cada planta`,`Edita precios, gemas y plantas de la tienda`,`Edita bancos de semillas, oleadas y módulos de nivel`,`Edita eventos, recompensas y fechas`,`Edita estadísticas de zombis y añade zombis`,`Busca nombres en clave de plantas y zombis y cópialos`,`Convierte muchos archivos a la vez en un zip`,`Restablecer plantilla`,`Todas las plantas`,`Modificadas`,`Gratis e instantáneo: coste de soles 0 + recarga 0 (todas las plantas)`,`Añadir una planta:`,`← Todas las plantas`,`‹ Anterior`,`Siguiente ›`,`Tarjetas`,`Por nivel`,`Tabla`,`Gráfico`,`↶ Deshacer`,`Comparar con el original`,`Aplicar`,`Descargar JSON`,`modificadas`,`niveles máx.`,`Tutorial: cómo usar cada herramienta`,`Empieza aquí: los 5 pasos`,`Dónde va cada archivo (rutas de la app Archivos)`,`Descargas y solución de problemas`,`Archivo`,`Qué cambia`,`Dónde va`,`Buscar…`,`Buscar estadísticas (daño, coste, soles…)`,`Nombres en clave`,`Añadir entrada`,`Los iPhone y iPad guardan los archivos de un juego en una zona protegida que la app Archivos no puede abrir, así que los archivos editados no se pueden poner en Plants vs. Zombies 2. Usa un teléfono Android o un PC. (Los editores se abren en el navegador del iPhone, pero no puedes usar los resultados en el juego.)`,`No puedes poner archivos editados en el juego en un iPhone o iPad, porque iOS no permite abrir los archivos de un juego en la app Archivos. Este sitio es para Android y PC.`]],
+pt:['Português',[`Ferramenta não oficial de fãs · grátis · roda no seu navegador`,`Início`,`Tutorial`,`Editor de plantas`,`Editor da loja`,`Editor de fases`,`Editor de missões / eventos`,`Editor de zumbis`,`Códigos`,`OBB / Lote`,`Bem-vindo`,`Editores e ferramentas`,`Editores gratuitos no navegador para arquivos de modding de Plants vs. Zombies 2. Seus arquivos nunca saem do seu dispositivo.`,`Não é para iPhone nem iOS.`,`O iOS não permite abrir os arquivos de um jogo, então os arquivos editados não podem ser colocados no jogo. Use Android ou um PC.`,`plantas na biblioteca`,`zumbis na biblioteca`,`editores e ferramentas`,`Novo por aqui? Abra o Tutorial. Os dados iniciais embutidos são apenas de exemplo: converta seu próprio arquivo do jogo para editar valores reais.`,`Guia passo a passo de cada ferramenta, incluindo onde colocar os arquivos`,`Converta arquivos RTON em JSON e vice-versa`,`Edite custo de sol, recarga, projéteis, plantio na água e mais de cada planta`,`Edite preços, gemas e plantas da loja`,`Edite bancos de sementes, ondas e módulos de fase`,`Edite eventos, recompensas e datas`,`Edite estatísticas de zumbis e adicione zumbis`,`Pesquise nomes de código de plantas e zumbis e copie-os`,`Converta vários arquivos de uma vez em um zip`,`Redefinir para o modelo`,`Todas as plantas`,`Alteradas`,`Grátis e instantâneo: custo de sol 0 + recarga 0 (todas as plantas)`,`Adicionar uma planta:`,`← Todas as plantas`,`‹ Anterior`,`Próxima ›`,`Cartões`,`Por nível`,`Tabela`,`Gráfico`,`↶ Desfazer`,`Comparar com o original`,`Aplicar`,`Baixar JSON`,`alteradas`,`níveis máx.`,`Tutorial: como usar cada ferramenta`,`Comece aqui: os 5 passos`,`Onde vai cada arquivo (caminhos do app Arquivos)`,`Downloads e solução de problemas`,`Arquivo`,`O que altera`,`Onde vai`,`Buscar…`,`Buscar estatísticas (dano, custo, sol…)`,`Nomes de código`,`Adicionar entrada`,`iPhones e iPads guardam os arquivos de um jogo em uma área protegida que o app Arquivos não consegue abrir, então os arquivos editados não podem ser colocados em Plants vs. Zombies 2. Use um celular Android ou um PC. (Os editores abrem no navegador do iPhone, mas você não pode usar os resultados no jogo.)`,`Você não pode colocar arquivos editados no jogo em um iPhone ou iPad, porque o iOS não permite abrir os arquivos de um jogo no app Arquivos. Este site é para Android e PC.`]],
+fr:['Français',[`Outil de fan non officiel · gratuit · fonctionne dans votre navigateur`,`Accueil`,`Tutoriel`,`Éditeur de plantes`,`Éditeur de boutique`,`Éditeur de niveaux`,`Éditeur de quêtes / événements`,`Éditeur de zombies`,`Codes`,`OBB / Lot`,`Bienvenue`,`Éditeurs et outils`,`Éditeurs gratuits dans le navigateur pour les fichiers de modding de Plants vs. Zombies 2. Vos fichiers ne quittent jamais votre appareil.`,`Pas pour iPhone ni iOS.`,`iOS ne permet pas d'ouvrir les fichiers d'un jeu, donc les fichiers modifiés ne peuvent pas y être placés. Utilisez Android ou un PC.`,`plantes dans la bibliothèque`,`zombies dans la bibliothèque`,`éditeurs et outils`,`Nouveau ici ? Ouvrez le Tutoriel. Les données de départ intégrées sont de simples exemples : convertissez votre propre fichier de jeu pour modifier les vraies valeurs.`,`Guide pas à pas de chaque outil, y compris où placer les fichiers`,`Convertir des fichiers RTON en JSON et inversement`,`Modifiez le coût en soleil, la recharge, les projectiles, la plantation sur l'eau et plus pour chaque plante`,`Modifiez les prix, les gemmes et les plantes de la boutique`,`Modifiez les banques de graines, les vagues et les modules de niveau`,`Modifiez les événements, les récompenses et les dates`,`Modifiez les stats des zombies et ajoutez des zombies`,`Cherchez les noms de code des plantes et zombies et copiez-les`,`Convertir plusieurs fichiers d'un coup dans un zip`,`Réinitialiser le modèle`,`Toutes les plantes`,`Modifiées`,`Gratuit et instantané : coût en soleil 0 + recharge 0 (toutes les plantes)`,`Ajouter une plante :`,`← Toutes les plantes`,`‹ Préc.`,`Suiv. ›`,`Cartes`,`Par niveau`,`Tableau`,`Graphique`,`↶ Annuler`,`Comparer à l'original`,`Appliquer`,`Télécharger le JSON`,`modifiées`,`niveaux max.`,`Tutoriel : comment utiliser chaque outil`,`Commencez ici : les 5 étapes`,`Où va chaque fichier (chemins de l'app Fichiers)`,`Téléchargements et dépannage`,`Fichier`,`Ce qu'il modifie`,`Où le placer`,`Rechercher…`,`Rechercher des stats (dégâts, coût, soleil…)`,`Noms de code`,`Ajouter une entrée`,`Les iPhone et iPad stockent les fichiers d'un jeu dans une zone protégée que l'app Fichiers ne peut pas ouvrir, donc les fichiers modifiés ne peuvent pas être placés dans Plants vs. Zombies 2. Utilisez un téléphone Android ou un PC. (Les éditeurs s'ouvrent dans le navigateur de l'iPhone, mais vous ne pouvez pas utiliser les résultats dans le jeu.)`,`Vous ne pouvez pas mettre de fichiers modifiés dans le jeu sur un iPhone ou un iPad, car iOS ne permet pas d'ouvrir les fichiers d'un jeu dans l'app Fichiers. Ce site est pour Android et PC.`]],
+de:['Deutsch',[`Inoffizielles Fan-Tool · kostenlos · läuft in deinem Browser`,`Start`,`Anleitung`,`Pflanzen-Editor`,`Shop-Editor`,`Level-Editor`,`Quest-/Event-Editor`,`Zombie-Editor`,`Codes`,`OBB / Stapel`,`Willkommen`,`Editoren und Werkzeuge`,`Kostenlose Browser-Editoren für Modding-Dateien von Plants vs. Zombies 2. Deine Dateien verlassen nie dein Gerät.`,`Nicht für iPhone oder iOS.`,`iOS erlaubt es nicht, die Dateien eines Spiels zu öffnen, daher können bearbeitete Dateien dort nicht ins Spiel gelegt werden. Nutze Android oder einen PC.`,`Pflanzen in der Bibliothek`,`Zombies in der Bibliothek`,`Editoren und Werkzeuge`,`Neu hier? Öffne die Anleitung. Die eingebauten Startdaten sind nur Platzhalter: Konvertiere deine eigene Spieldatei, um echte Werte zu bearbeiten.`,`Schritt-für-Schritt-Anleitung für jedes Werkzeug, einschließlich des Speicherorts der Dateien`,`RTON-Dateien in JSON umwandeln und zurück`,`Sonnenkosten, Aufladezeit, Projektile, Pflanzen im Wasser und mehr für jede Pflanze bearbeiten`,`Preise, Edelsteine und Pflanzen im Shop bearbeiten`,`Samenbanken, Wellen und Level-Module bearbeiten`,`Events, Belohnungen und Daten bearbeiten`,`Zombie-Werte bearbeiten und Zombies hinzufügen`,`Code-Namen von Pflanzen und Zombies suchen und kopieren`,`Viele Dateien auf einmal in eine ZIP-Datei umwandeln`,`Auf Vorlage zurücksetzen`,`Alle Pflanzen`,`Geändert`,`Gratis & sofort: Sonnenkosten 0 + Aufladezeit 0 (alle Pflanzen)`,`Pflanze hinzufügen:`,`← Alle Pflanzen`,`‹ Zurück`,`Weiter ›`,`Karten`,`Nach Level`,`Tabelle`,`Diagramm`,`↶ Rückgängig`,`Mit Original vergleichen`,`Anwenden`,`JSON herunterladen`,`geändert`,`max. Level`,`Anleitung: so benutzt du jedes Werkzeug`,`Hier starten: die 5 Schritte`,`Wohin jede Datei gehört (Pfade in der Dateien-App)`,`Downloads und Fehlerbehebung`,`Datei`,`Was sie ändert`,`Wohin sie gehört`,`Suchen…`,`Werte suchen (Schaden, Kosten, Sonne…)`,`Code-Namen`,`Eintrag hinzufügen`,`iPhones und iPads speichern die Dateien eines Spiels in einem geschützten Bereich, den die Dateien-App nicht öffnen kann, daher können bearbeitete Dateien nicht in Plants vs. Zombies 2 gelegt werden. Nutze ein Android-Handy oder einen PC. (Die Editoren öffnen sich im iPhone-Browser, aber die Ergebnisse lassen sich nicht im Spiel verwenden.)`,`Auf einem iPhone oder iPad kannst du bearbeitete Dateien nicht ins Spiel legen, weil iOS das Öffnen der Spieldateien in der Dateien-App nicht erlaubt. Diese Seite ist für Android und PC.`]],
+ru:['Русский',[`Неофициальный фан-инструмент · бесплатно · работает в браузере`,`Главная`,`Руководство`,`Редактор растений`,`Редактор магазина`,`Редактор уровней`,`Редактор квестов / событий`,`Редактор зомби`,`Коды`,`OBB / Пакет`,`Добро пожаловать`,`Редакторы и инструменты`,`Бесплатные редакторы в браузере для файлов модов Plants vs. Zombies 2. Ваши файлы не покидают устройство.`,`Не для iPhone и iOS.`,`iOS не позволяет открывать файлы игры, поэтому изменённые файлы нельзя поместить в игру. Используйте Android или ПК.`,`растений в библиотеке`,`зомби в библиотеке`,`редакторов и инструментов`,`Впервые здесь? Откройте Руководство. Встроенные стартовые данные — это заглушки: преобразуйте свой файл игры, чтобы редактировать реальные значения.`,`Пошаговое руководство по каждому инструменту, включая куда класть файлы`,`Преобразование файлов RTON в JSON и обратно`,`Изменяйте стоимость в солнцах, перезарядку, снаряды, посадку в воде и многое другое для каждого растения`,`Изменяйте цены, самоцветы и растения в магазине`,`Изменяйте набор семян, волны и модули уровней`,`Изменяйте события, награды и даты`,`Изменяйте характеристики зомби и добавляйте зомби`,`Ищите кодовые имена растений и зомби и копируйте их`,`Преобразование множества файлов сразу в zip`,`Сбросить на шаблон`,`Все растения`,`Изменённые`,`Бесплатно и мгновенно: стоимость 0 солнц + перезарядка 0 (все растения)`,`Добавить растение:`,`← Все растения`,`‹ Назад`,`Далее ›`,`Карточки`,`По уровням`,`Таблица`,`График`,`↶ Отменить`,`Сравнить с оригиналом`,`Применить`,`Скачать JSON`,`изменено`,`макс. уровней`,`Руководство: как пользоваться каждым инструментом`,`Начните здесь: 5 шагов`,`Куда класть каждый файл (пути в приложении «Файлы»)`,`Загрузки и устранение неполадок`,`Файл`,`Что меняет`,`Куда положить`,`Найти…`,`Поиск характеристик (урон, стоимость, солнце…)`,`Кодовые имена`,`Добавить запись`,`iPhone и iPad хранят файлы игры в защищённой области, которую приложение «Файлы» не может открыть, поэтому изменённые файлы нельзя поместить в Plants vs. Zombies 2. Используйте телефон на Android или ПК. (Редакторы открываются в браузере iPhone, но использовать результат в игре нельзя.)`,`На iPhone или iPad нельзя поместить изменённые файлы в игру, потому что iOS не позволяет открывать файлы игры в приложении «Файлы». Этот сайт для Android и ПК.`]],
+id:['Bahasa Indonesia',[`Alat penggemar tidak resmi · gratis · berjalan di browser Anda`,`Beranda`,`Tutorial`,`Editor Tanaman`,`Editor Toko`,`Editor Level`,`Editor Misi / Event`,`Editor Zombie`,`Kode`,`OBB / Massal`,`Selamat datang`,`Editor dan alat`,`Editor gratis di browser untuk file modding Plants vs. Zombies 2. File Anda tidak pernah keluar dari perangkat Anda.`,`Bukan untuk iPhone atau iOS.`,`iOS tidak mengizinkan Anda membuka file game, jadi file yang diedit tidak bisa dimasukkan ke dalam game. Gunakan Android atau PC.`,`tanaman di pustaka`,`zombie di pustaka`,`editor dan alat`,`Baru di sini? Buka Tutorial. Data awal bawaan hanyalah contoh: konversi file game Anda sendiri untuk mengedit nilai asli.`,`Panduan langkah demi langkah untuk setiap alat, termasuk tempat meletakkan file`,`Ubah file RTON ke JSON dan sebaliknya`,`Edit biaya matahari, pengisian ulang, proyektil, menanam di air, dan lainnya untuk setiap tanaman`,`Edit harga, permata, dan tanaman di toko`,`Edit bank benih, gelombang, dan modul level`,`Edit event, hadiah, dan tanggal`,`Edit statistik zombie dan tambahkan zombie`,`Cari nama kode tanaman dan zombie lalu salin`,`Ubah banyak file sekaligus menjadi zip`,`Setel ulang ke contoh`,`Semua tanaman`,`Diubah`,`Gratis & instan: biaya matahari 0 + pengisian ulang 0 (semua tanaman)`,`Tambah tanaman:`,`← Semua tanaman`,`‹ Sebelumnya`,`Berikutnya ›`,`Kartu`,`Per level`,`Tabel`,`Grafik`,`↶ Urungkan`,`Bandingkan dengan aslinya`,`Terapkan`,`Unduh JSON`,`diubah`,`level maks.`,`Tutorial: cara memakai setiap alat`,`Mulai di sini: 5 langkah`,`Ke mana setiap file dimasukkan (jalur di aplikasi File)`,`Unduhan dan pemecahan masalah`,`File`,`Yang diubah`,`Letaknya`,`Cari…`,`Cari statistik (damage, biaya, matahari…)`,`Nama kode`,`Tambah entri`,`iPhone dan iPad menyimpan file game di area terlindungi yang tidak bisa dibuka aplikasi File, jadi file yang diedit tidak bisa dimasukkan ke Plants vs. Zombies 2. Gunakan ponsel Android atau PC. (Editor tetap terbuka di browser iPhone, tetapi hasilnya tidak bisa dipakai di game.)`,`Anda tidak bisa memasukkan file yang diedit ke game di iPhone atau iPad, karena iOS tidak mengizinkan membuka file game di aplikasi File. Situs ini untuk Android dan PC.`]],
+zh:['中文',[`非官方粉丝工具 · 免费 · 在浏览器中运行`,`首页`,`教程`,`植物编辑器`,`商店编辑器`,`关卡编辑器`,`任务 / 活动编辑器`,`僵尸编辑器`,`代码`,`OBB / 批量`,`欢迎`,`编辑器和工具`,`免费的浏览器内编辑器，用于编辑《植物大战僵尸2》的修改文件。你的文件不会离开你的设备。`,`不适用于 iPhone 或 iOS。`,`iOS 不允许打开游戏文件，因此编辑后的文件无法放入游戏。请使用 Android 或电脑。`,`库中的植物`,`库中的僵尸`,`编辑器和工具`,`第一次来？请打开教程。内置的初始数据只是占位数据：请转换你自己的游戏文件来编辑真实数值。`,`每个工具的分步指南，包括文件放在哪里`,`将 RTON 文件转换为 JSON，或转换回来`,`编辑每种植物的阳光花费、冷却、子弹、水中种植等`,`编辑商店中的价格、宝石和植物`,`编辑种子库、波次和关卡模块`,`编辑活动、奖励和日期`,`编辑僵尸属性并添加僵尸`,`搜索植物和僵尸的代码名并复制`,`一次将多个文件转换并打包为 zip`,`重置为初始模板`,`全部植物`,`已更改`,`免费且即时：阳光花费 0 + 冷却 0（所有植物）`,`添加植物：`,`← 全部植物`,`‹ 上一个`,`下一个 ›`,`卡片`,`按等级`,`表格`,`图表`,`↶ 撤销`,`与原版对比`,`应用`,`下载 JSON`,`已更改`,`最大等级`,`教程：如何使用每个工具`,`从这里开始：5 个步骤`,`每个文件放在哪里（“文件”应用中的路径）`,`下载与故障排除`,`文件`,`修改内容`,`放置位置`,`查找…`,`搜索属性（伤害、花费、阳光…）`,`代码名`,`添加条目`,`iPhone 和 iPad 将游戏文件存放在“文件”应用无法打开的受保护区域，因此编辑后的文件无法放入《植物大战僵尸2》。请使用 Android 手机或电脑。（编辑器可以在 iPhone 浏览器中打开，但结果无法在游戏中使用。）`,`在 iPhone 或 iPad 上无法把编辑后的文件放入游戏，因为 iOS 不允许在“文件”应用中打开游戏文件。本网站适用于 Android 和电脑。`]]};
+const IDX=new Map(EN.map((s,i)=>[s,i]));
+let LANG='en';const OT=new WeakMap(),OA=new WeakMap();
+const trs=s=>{const t=s.trim();if(LANG==='en'||!IDX.has(t))return null;const v=LG[LANG][1][IDX.get(t)];return v?s.replace(t,v):null};
+function visit(n){
+ if(n.nodeType===3){const p=n.parentNode&&n.parentNode.nodeName;if(p==='SCRIPT'||p==='STYLE'||p==='TEXTAREA')return;
+  const o=OT.has(n)?OT.get(n):n.nodeValue,t=trs(o);
+  if(t!==null){if(!OT.has(n))OT.set(n,o);n.nodeValue=t}else if(OT.has(n)){n.nodeValue=OT.get(n);OT.delete(n)}}
+ else if(n.nodeType===1){
+  for(const a of ['placeholder','title']){if(!n.hasAttribute(a))continue;const m=OA.get(n)||{},o=m[a]!==undefined?m[a]:n.getAttribute(a),t=trs(o);
+   if(t!==null){m[a]=o;OA.set(n,m);n.setAttribute(a,t)}else if(m[a]!==undefined){n.setAttribute(a,m[a]);delete m[a]}}
+  if(n.nodeName!=='SCRIPT'&&n.nodeName!=='STYLE')n.childNodes.forEach(visit)}}
+let pend=new Set(),raf=0;
+new MutationObserver(ms=>{if(LANG==='en')return;ms.forEach(m=>m.addedNodes.forEach(n=>pend.add(n)));
+ if(!raf)raf=requestAnimationFrame(()=>{raf=0;const L=[...pend];pend=new Set();L.forEach(n=>{if(n.isConnected)visit(n)})})}).observe(document.body,{childList:true,subtree:true});
+function setLang(c){LANG=c;document.documentElement.lang=c;visit(document.body);
+ [...$('langs').children].forEach(b=>b.classList.toggle('on',b.dataset.l===c));try{localStorage.setItem('pvzLang',c)}catch(_){}}
+$('logo').closest('header').insertAdjacentHTML('beforeend','<div class="langs" id="langs"></div>');
+$('langs').innerHTML=[['en','English'],...Object.keys(LG).map(k=>[k,LG[k][0]])].map(([k,n])=>`<button class="chip" data-l="${k}">${n}</button>`).join('');
+$('langs').onclick=e=>{const l=e.target.dataset.l;if(l)setLang(l)};
+{let sv='en';try{sv=localStorage.getItem('pvzLang')||'en'}catch(_){}if(sv!=='en'&&!LG[sv])sv='en';setTimeout(()=>setLang(sv),120)}
 
 switchFile('PlantLevels');
 
@@ -609,11 +821,11 @@ function mkEd(host,title,hint,extra,def){
   q('.sel').innerHTML=E.map((e,i)=>`<option value="${i}" data-code="${esc(e.a||'')}">${esc(e.n)}</option>`).join('');if(k!==undefined)q('.sel').value=Math.max(0,Math.min(k,E.length-1));draw()}
  function draw(){const e=E[+q('.sel').value];if(!e){q('.fl').innerHTML='';return}L=[];scan(e.r,[],L,'');const s=q('.qs').value.toLowerCase();
   q('.fl').innerHTML=L.map((x,n)=>({x,n,t:lab(x)})).filter(y=>y.t.toLowerCase().includes(s)).map(({x,n,t})=>{const v=x.o[x.k],a=`data-n="${n}"`;
-   const inp=x.arr?`<div class="nums">${v.map((z,i)=>`<input type="number" step="any" ${a} data-i="${i}" value="${z}">`).join('')}</div>`:x.str?`<input ${a} value="${esc(v)}">`:`<input type="number" step="any" ${a} value="${v}">`;
+   const inp=x.arr?`<div class="nums">${v.map((z,i)=>`<input type="number" step="any" ${a} data-i="${i}" value="${z}">`).join('')}</div>`:x.bool?`<input type="checkbox" ${a}${v?' checked':''}>`:x.str?`<input ${a} value="${esc(v)}">`:`<input type="number" step="any" ${a} value="${v}">`;
    return `<div class="f"><label>${esc(t)}</label>${inp}</div>`}).join('')||'<p class="mu">No editable values match.</p>';
   q('.raw').value=JSON.stringify(e.r,null,1);if(extra)extra(D,q('.ex'),draw,fill)}
  q('.sel').onchange=draw;q('.qs').oninput=draw;
- q('.fl').oninput=e=>{const t=e.target,x=L[+t.dataset.n];if(!x)return;if(x.arr)x.o[x.k][+t.dataset.i]=+t.value;else x.o[x.k]=x.str?t.value:+t.value};
+ q('.fl').oninput=e=>{const t=e.target,x=L[+t.dataset.n];if(!x)return;if(x.arr)x.o[x.k][+t.dataset.i]=+t.value;else x.o[x.k]=x.bool?t.checked:x.str?t.value:+t.value};
  q('.ap').onclick=()=>{try{const e=E[+q('.sel').value],j=JSON.parse(q('.raw').value);if(Array.isArray(e.r)||!j||typeof j!=='object'||Array.isArray(j))throw Error('Raw JSON must be an object');Object.keys(e.r).forEach(k=>delete e.r[k]);Object.assign(e.r,j);draw();m('Applied')}catch(x){m(x.message,1)}};
  q('.dup').onclick=()=>{if(!Array.isArray(D.objects))return m('Only files with an objects list can be duplicated',1);const i=+q('.sel').value,c=JSON.parse(JSON.stringify(D.objects[i]));if(c.aliases&&c.aliases[0])c.aliases[0]+='_copy';D.objects.splice(i+1,0,c);fill(i+1);m('Duplicated — rename the alias if the game needs unique names')};
  q('.del').onclick=()=>{if(!Array.isArray(D.objects))return m('Only files with an objects list can delete entries',1);const i=+q('.sel').value;D.objects.splice(i,1);fill(i)};
@@ -636,7 +848,7 @@ mkEd($('t-level'),'Level editor','Open a level .rton/.json. Seed-bank plants are
 mkEd($('t-quest'),'Quest / Event editor','Open an events or quests .rton/.json. The file format is not verified, so this edits any entry\'s values (rewards, dates, counts) generically.',qX,DEFQ);
 mkEd($('t-zombie'),'Zombie editor','A starter zombie list is ready (7 zombies with code names from public sources). Placeholder values, not the game\'s real stats. Type any other code name to add it.',zX,DEFZ);
 
-const tabs=[['conv','RTON ⇄ JSON'],['plant','Plant Editor'],['shop','Shop Editor'],['level','Level Editor'],['quest','Quest / Event Editor'],['zombie','Zombie Editor'],['obb','OBB / Batch']];
+const tabs=[['home','Home'],['help','Tutorial'],['conv','RTON ⇄ JSON'],['plant','Plant Editor'],['shop','Shop Editor'],['level','Level Editor'],['quest','Quest / Event Editor'],['zombie','Zombie Editor'],['codes','Codes'],['obb','OBB / Batch']];
 $('nav').innerHTML=tabs.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('');
 $('nav').onclick=e=>{const t=e.target.dataset.t;if(!t)return;
  tabs.forEach(x=>$('t-'+x[0]).classList.toggle('hide',x[0]!==t));
