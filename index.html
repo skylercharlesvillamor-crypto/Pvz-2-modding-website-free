@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>PvZ2 Free Tools — RTON Converter &amp; Plant Editor</title>
+<meta name="claude:search" content="Free, in-browser Plants vs. Zombies 2 modding tools. Convert RTON files to JSON and JSON back to RTON, and edit PlantLevels-style JSON or RTON files by plant and level. Green fan-site look; files never leave the browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef5e4;--card:#fff;--tx:#1f2a14;--mu:#5a6b48;--ac:#4c9a2a;--ac2:#2f6b17;--bd:#cfdcbc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141b0e;--card:#1e2816;--tx:#e6efd9;--mu:#9bb086;--ac:#6cc04a;--ac2:#8fdc6e;--bd:#33442a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141b0e;--card:#1e2816;--tx:#e6efd9;--mu:#9bb086;--ac:#6cc04a;--ac2:#8fdc6e;--bd:#33442a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+header{background:var(--ac2);color:#fff;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;flex:1}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px}
+nav button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:600;transition:border-color .12s}
+nav button:hover{border-color:var(--ac)}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+nav button:disabled{opacity:.5;cursor:default}
+main{max-width:980px;margin:0 auto;padding:0 16px 40px}
+section{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:14px}
+h2{margin:0 0 8px;font-size:16px;color:var(--ac2)}
+.b{background:var(--ac);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;margin:2px;font-weight:600;box-shadow:0 2px 0 var(--ac2);transition:transform .08s,filter .15s}
+.b:hover{filter:brightness(1.1)}.b:active{transform:translateY(2px);box-shadow:none}
+.b.del,.b[data-del]{background:#c0392b;box-shadow:0 2px 0 #8e2a1f}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:999px;padding:4px 14px 4px 4px;cursor:pointer;font-size:14px;transition:background .12s,border-color .12s}
+.av,.chip img{width:34px;height:34px;border-radius:50%;object-fit:contain;flex:none;background:var(--card)}
+.av{display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+.chip:hover{border-color:var(--ac)}.chip.on{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:600}
+.pk{flex:1 1 100%;border:1px solid var(--bd);border-radius:12px;padding:10px;background:var(--card)}
+.pkg{display:flex;flex-wrap:wrap;gap:6px;max-height:170px;overflow:auto;margin-top:8px}
+.pks{width:100%}
+textarea,input,select{background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:5px}
+textarea{width:100%;height:200px;font:12px monospace}
+.mu{color:var(--mu);font-size:13px}.err{color:#d33}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.f{margin:8px 0;padding:9px 11px;background:var(--bg);border:1px solid var(--bd);border-radius:10px}
+.f label{font-weight:600;display:block}
+.nums{display:flex;flex-wrap:wrap;gap:4px}.nums input{width:74px}
+.hide{display:none}
+</style>
+<style>
+/* Layout in the style of pvsz2.ru: green accent, boxed menu, tinted panel headers, tiles, sticky bottom bar */
+:root{--bg:#fff;--card:#fff;--tx:#003300;--mu:#888;--ac:#339933;--ac2:#339933;--bd:rgba(0,204,0,.3);--glow:rgba(0,204,0,.5);--head:rgba(0,204,0,.05);--alt:#f9f9f9;--hover:#eee;--warn:#e0a800;--hl:#ffe08a;--dng:#cc0000}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#222;--card:#444;--tx:#ddd;--alt:#333;--hover:#444;--hl:#6b5a12}}
+:root[data-theme="dark"]{--bg:#222;--card:#444;--tx:#ddd;--alt:#333;--hover:#444;--hl:#6b5a12}
+body{font:12pt/15pt Verdana,Geneva,sans-serif;color:var(--tx);background:var(--bg)}
+header{display:block;background:none;color:var(--tx);padding:14px 10px 0;max-width:1200px;margin:0 auto;text-align:center}
+header h1{font-size:26pt;line-height:30pt;color:var(--ac);margin:0 0 4px;font-weight:bold;text-align:center}
+nav{display:flex;flex-wrap:wrap;justify-content:space-around;gap:2px;max-width:1180px;width:calc(100% - 20px);margin:14px auto 20px;padding:4px;border:1px solid var(--bd);border-radius:12px;background:var(--head)}
+nav button{border:0;background:none;color:var(--ac);padding:9px 13px;border-radius:8px;font:inherit;font-weight:normal;cursor:pointer}
+nav button:hover,nav button.on{background:var(--ac);color:#fff;border:0}
+main{max-width:1200px;padding:0 10px 10px}
+section{padding:0;overflow:hidden;border-radius:12px;border:1px solid var(--bd);background:var(--card);margin-bottom:20px}
+section>h2{margin:0;padding:10px 15px;background:var(--head);border-bottom:1px solid var(--bd);font-size:16pt;line-height:22pt;color:var(--ac)}
+section>div,section>p,section>textarea,section>details,section>.row,section>.pk,section>.f{margin-left:15px;margin-right:15px}
+section>h2+.row{margin-top:12px}
+section>h2+div,section>h2+p{margin-top:12px}
+section>div:last-child,section>p:last-child{margin-bottom:15px}
+section>textarea{width:calc(100% - 30px)}
+.row:empty{display:none}
+input,select,textarea{border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:inherit;font-size:11pt;padding:6px 9px}
+input:hover,input:focus,select:hover,select:focus,textarea:hover,textarea:focus{border-color:var(--ac);box-shadow:0 0 5px var(--glow);outline:none}
+input[type=file]{border:0;padding:0;box-shadow:none}
+textarea{font:12px monospace}
+.nums input{width:84px}
+td input{font-size:10pt;padding:3px}
+.b{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px 18px;font:inherit;font-weight:normal;box-shadow:none;margin:0 0 5px;transition:box-shadow .15s,border-color .15s}
+.b:hover,.b:focus{border-color:var(--ac);box-shadow:0 0 5px var(--glow);filter:none}
+.b:active{transform:none;box-shadow:none}
+.bar .b,#r2j,#j2r,#dj,#pr,#obg,#gadd{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:bold}
+.b.del,.b[data-del]{background:var(--card);color:var(--dng);border-color:rgba(204,0,0,.3);box-shadow:none}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);font:inherit;font-size:11pt;cursor:pointer}
+.chip:hover{border-color:var(--ac);background:var(--head)}
+.chip.on{border-color:var(--ac);background:var(--ac);color:#fff;font-weight:normal}
+.pk{border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+.pkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;max-height:360px;overflow:auto;margin-top:10px}
+.pkg .chip{flex-direction:column;justify-content:flex-start;padding:8px 4px;border-radius:12px;text-align:center;font-size:10pt;line-height:13pt;overflow-wrap:anywhere}
+.pkg .chip .av,.pkg .chip img{width:48px;height:48px;border-radius:12px}
+.pkg .chip.on{background:var(--head);color:var(--tx);box-shadow:inset 0 0 0 2px var(--ac);font-weight:bold}
+.f{background:var(--alt);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:8px 0}
+.f label{font-weight:normal;color:var(--tx);font-size:11pt;line-height:14pt;padding:0 0 6px}
+.f.chg{border-color:var(--warn)}
+.f.chg input,.chgi{border-color:var(--warn);background:var(--hl);color:#000}
+.bar{position:sticky;bottom:0;z-index:5;display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:12px -15px 0;padding:10px 15px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--bd);box-shadow:0 -4px 10px -6px rgba(0,0,0,.3)}
+.footer{max-width:1180px;padding:18px 20px 10px;margin:30px 0 50px;border:1px solid var(--bd);border-radius:12px;background:var(--head)}
+.footer__links a{margin-right:15px;color:var(--ac)}
+.footer__copyright{margin:8px 0}.footer__disclaimer{color:var(--mu);font-size:9pt;line-height:12pt}
+.mu{color:var(--mu)}
+/* layout polish */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+section{box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.sum div{background:var(--head);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;text-align:center}
+.sum b{display:block;font-size:20pt;line-height:24pt;color:var(--ac)}.sum span{color:var(--mu);font-size:10pt}
+#pfields{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
+#pfields .f{margin:0}
+#pfields>div:not(.f),#pfields>p{grid-column:1/-1}
+#pdet>.row{background:var(--alt);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;margin:8px 0}
+#pdet>#phd{background:var(--head);padding:10px 12px}
+.pkg .chip{transition:transform .12s,box-shadow .12s}
+.pkg .chip:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.bar{backdrop-filter:blur(6px)}
+@media(max-width:700px){nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}nav button{white-space:nowrap;padding:9px 11px;font-size:11pt}header h1{font-size:19pt;line-height:23pt}.pkg{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));max-height:300px}.pkg .chip{font-size:9pt;line-height:12pt}.pkg .chip .av,.pkg .chip img{width:42px;height:42px}#pfields{grid-template-columns:1fr}.nums input{width:calc(25% - 6px);min-width:56px}.sum b{font-size:16pt;line-height:20pt}section>h2{font-size:14pt;padding:9px 12px}.phn{font-size:13pt}main{padding:0 6px}.b{padding:8px 12px}}
+</style></head><body>
+<header><h1>Plants vs. Zombies 2 — Free Editors</h1><div class="mu">Unofficial fan tool · free · runs in your browser</div></header>
+<nav id="nav"></nav>
+<main>
+<div id="t-conv">
+<section><h2>RTON ⇄ JSON converter</h2>
+<div class="row"><span>RTON/DAT → JSON:</span><input type="file" id="fr"><button class="b" id="r2j">Convert</button></div>
+<div class="row"><span>JSON → RTON:</span><input type="file" id="fj"><button class="b" id="j2r">Convert</button></div>
+<textarea id="out" placeholder="JSON appears here (you can also paste JSON and press “Paste → RTON”)"></textarea>
+<div class="row"><button class="b" id="dj">Download JSON</button><button class="b" id="pr">Paste → RTON</button><span id="cm" class="mu"></span></div>
+<p class="mu">Numbers are written as varint (0x24/0x25) or float32 (0x22); strings use the 0x90/0x91 (ASCII) and 0x92/0x93 (UTF-8) caches; RTIDs use 0x83. Untested in-game — keep backups.</p></section></div>
+
+<div id="t-plant" class="hide">
+<section><h2>Plant editor (PlantLevels-style files)</h2>
+<div class="row"><input type="file" id="pf"><span class="mu">Optional: open your own .rton or .json (an <code>objects</code> list of <code>aliases</code> + <code>objdata</code>)</span></div>
+<div class="row"><b>Plant pictures:</b> <input type="file" id="pi" accept="image/*" multiple><span class="mu">Name each image like the plant's code name (peashooter.png). Kept on this device only.</span> <button class="b" id="pst">Reset to starter</button></div>
+<div id="pe" class="hide">
+<div class="row"><select id="ps"></select><button class="b" id="pdj">Download JSON</button><button class="b" id="pdr">Download RTON</button></div>
+<div class="row"><b>Bulk:</b> field <input id="bf" size="14" placeholder="e.g. damage, cost"> <select id="bo"><option value="set">set all</option><option value="add">add</option><option value="mul">multiply</option></select> <input id="bv" size="6" value="1"> <select id="bs"><option value="one">this plant</option><option value="all">all plants</option></select><button class="b" id="ba">Apply</button></div>
+<div class="row"><button class="b" id="pfree">Free &amp; instant: sun cost 0 + recharge 0 (all plants)</button></div>
+<div class="row"><b>Add a plant:</b></div><div id="pp1"></div>
+<div class="row"><input id="pq" placeholder="Search stats (damage, cost, sun…)" size="26"><span id="pc"></span></div>
+<div id="pfields"></div></div><div id="pm" class="mu"></div></section></div>
+
+<div id="t-shop" class="hide">
+<section><h2>Shop editor (StoreCommodityFeatures-style files)</h2>
+<div class="row"><input type="file" id="sf"><button class="b" id="sn">Start empty</button></div>
+<p class="mu">Edits a file with <code>Plants</code>, <code>Upgrade</code>, <code>Gem</code>, <code>Coin</code>, <code>Zen</code> lists of commodities (CommodityType, CommodityName, CurrencyType gem/coin, CurrencyRequired…). This is the only shop format I could find documented, and it belongs to the Gardendless fan port — the real game's shop files may differ. Open one of yours (.rton/.json) and the editor shows whatever fields it has.</p>
+<div id="se" class="hide">
+<div class="row"><select id="sc"></select><button class="b" id="sa">Add entry</button><button class="b" id="sdj">Download JSON</button><button class="b" id="sdr">Download RTON</button></div>
+<div class="row"><b>Bulk (this list):</b> <select id="sbo"><option value="free">make all free</option><option value="set">set price</option><option value="mul">multiply price</option><option value="cur">set currency</option></select> <input id="sbv" size="7" value="1"><button class="b" id="sb">Apply</button></div>
+<div class="row"><b>Add a plant to the shop:</b></div><div id="pp2"></div>
+<div class="row"><b>Add gems to the shop:</b></div>
+<div class="pk"><div class="row" id="gq"><span class="mu">Free gem packs:</span><button class="chip" data-g="10">10</button><button class="chip" data-g="100">100</button><button class="chip" data-g="1000">1,000</button><button class="chip" data-g="10000">10,000</button><button class="chip" data-g="100000">100,000</button></div>
+<div class="row"><input id="ga" type="number" min="1" value="500" style="width:100px"> gems for <input id="gpr" type="number" min="0" value="0" style="width:100px"> <select id="gc"><option value="coin">coins</option><option value="gem">gems</option></select><button class="b" id="gadd">Add gem pack</button></div></div>
+<div id="sl"></div></div><div id="sm" class="mu"></div></section></div>
+
+<div id="t-level" class="hide"></div>
+<div id="t-quest" class="hide"></div>
+<div id="t-zombie" class="hide"></div>
+<div id="t-obb" class="hide"></div>
+<div id="t-soon" class="hide"><section><h2>Coming next</h2>
+<p>The OBB editor needs their file formats researched and tested first, so they are not in this build. They will reuse the same codec and editor shell.</p></section></div>
+<div class="footer"><div class="footer__links"><span>Converter</span> · <span>Plant Editor</span> · <span>Shop Editor</span> · <span>Level Editor</span> · <span>Quest / Event Editor</span></div><div class="footer__copyright">Free editors for Plants vs. Zombies 2 modding. Layout inspired by PvsZ2.ru.</div><div class="footer__disclaimer">This is an unofficial fan tool. It is not affiliated with or endorsed by Electronic Arts or PopCap Games. Plants vs. Zombies is a trademark of Electronic Arts Inc.; game names belong to their respective owners. Your files stay in your browser.</div></div></main>
+<script>
+const te=new TextEncoder(),td=new TextDecoder();
+const f32=v=>{for(let p=1;p<=9;p++){const s=+v.toPrecision(p);if(Math.fround(s)===v)return s}return v};
+function rton2json(buf){
+ const d=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);let p=0;
+ const vi=()=>{let r=0,m=1,b;do{if(p>=buf.length)throw Error('Unexpected end at '+p);b=buf[p++];r+=(b&127)*m;m*=128}while(b&128);return r};
+ const zz=n=>n%2?-(n+1)/2:n/2;
+ const S=n=>{const s=td.decode(buf.subarray(p,p+n));p+=n;return s};
+ const c1=[],c2=[],hx=n=>n.toString(16).padStart(8,'0');
+ const isStr=t=>t===0x81||t===0x82||t===0x83||t===0x84||(t>=0x90&&t<=0x93);
+ function str(t){
+  if(t===0x81)return S(vi());
+  if(t===0x82){vi();return S(vi())}
+  if(t===0x90){const s=S(vi());c1.push(s);return s}
+  if(t===0x91)return c1[vi()];
+  if(t===0x92){vi();const s=S(vi());c2.push(s);return s}
+  if(t===0x93)return c2[vi()];
+  if(t===0x84)return 'RTID()';
+  const k=buf[p++];
+  if(k===0)return 'RTID()';
+  if(k===2){vi();const n=S(vi());const u2=vi(),u1=vi();const id=d.getUint32(p,true);p+=4;return `RTID(${u1}.${u2}.${hx(id)}@${n})`}
+  if(k===3){vi();const a=S(vi());vi();const b=S(vi());return `RTID(${b}@${a})`}
+  throw Error('Bad RTID subtype '+k+' at '+p);
+ }
+ function val(t){
+  const r=(n,f)=>{const v=f();p+=n;return v};
+  switch(t){
+   case 0:return false;case 1:return true;case 2:return null;
+   case 8:return r(1,()=>d.getInt8(p));case 0x0A:return buf[p++];case 9:case 0x0B:case 0x11:case 0x13:case 0x21:case 0x23:case 0x27:case 0x41:case 0x43:case 0x47:return 0;
+   case 0x10:return r(2,()=>d.getInt16(p,true));case 0x12:return r(2,()=>d.getUint16(p,true));
+   case 0x20:return r(4,()=>d.getInt32(p,true));case 0x26:return r(4,()=>d.getUint32(p,true));
+   case 0x22:return r(4,()=>f32(d.getFloat32(p,true)));
+   case 0x24:case 0x28:case 0x44:case 0x48:return vi();
+   case 0x25:case 0x45:return zz(vi());
+   case 0x40:return r(8,()=>Number(d.getBigInt64(p,true)));case 0x46:return r(8,()=>Number(d.getBigUint64(p,true)));
+   case 0x42:return r(8,()=>d.getFloat64(p,true));
+   case 0x85:return obj();
+   case 0x86:{if(buf[p++]!==0xFD)throw Error('Array start expected at '+p);const n=vi(),a=[];for(let i=0;i<n;i++)a.push(val(buf[p++]));if(buf[p++]!==0xFE)throw Error('Array end expected at '+p);return a}
+  }
+  if(isStr(t))return str(t);
+  throw Error('Unknown type 0x'+t.toString(16)+' at offset '+(p-1));
+ }
+ function obj(){const o={};while(buf[p]!==0xFF){if(p>=buf.length)throw Error('Unexpected end');const kt=buf[p++];if(!isStr(kt))throw Error('Key expected at '+(p-1));const k=str(kt);o[k]=val(buf[p++])}p++;return o}
+ if(td.decode(buf.subarray(0,4))!=='RTON')throw Error('Not an RTON file (missing RTON header)');
+ p=8;return obj();
+}
+function json2rton(root){
+ const w=[],c1=new Map(),c2=new Map();
+ const B=a=>{for(const x of a)w.push(x)};
+ const vi=n=>{do{const b=n%128;n=Math.floor(n/128);w.push(b|(n?128:0))}while(n)};
+ const raw=(s,bytes)=>{vi([...s].length);vi(bytes.length);B(bytes)};
+ function str(s){
+  const rt=/^RTID\((.*)@(.*)\)$/s.exec(s);
+  if(s==='RTID()'){w.push(0x84);return}
+  const ru=/^RTID\((\d+)\.(\d+)\.([0-9a-f]{8})@(.*)\)$/s.exec(s);
+  if(ru){w.push(0x83,2);raw(ru[4],te.encode(ru[4]));vi(+ru[2]);vi(+ru[1]);const ib=new Uint8Array(4);new DataView(ib.buffer).setUint32(0,parseInt(ru[3],16),true);B(ib);return}
+  if(rt){w.push(0x83,3);raw(rt[2],te.encode(rt[2]));raw(rt[1],te.encode(rt[1]));return}
+  const asc=/^[\x00-\x7f]*$/.test(s),m=asc?c1:c2;
+  if(m.has(s)){w.push(asc?0x91:0x93);vi(m.get(s));return}
+  m.set(s,m.size);const by=te.encode(s);
+  if(asc){w.push(0x90);vi(by.length);B(by)}else{w.push(0x92);raw(s,by)}
+ }
+ function val(v){
+  if(v===null){w.push(2)}
+  else if(typeof v==='boolean')w.push(v?1:0);
+  else if(typeof v==='number'){
+   if(Number.isInteger(v)){if(v>=0){w.push(v>4294967295?0x44:0x24);vi(v)}else{w.push(v<-2147483648?0x45:0x25);vi(-2*v-1)}}
+   else{w.push(0x22);const b=new Uint8Array(4);new DataView(b.buffer).setFloat32(0,v,true);B(b)}
+  }
+  else if(typeof v==='string')str(v);
+  else if(Array.isArray(v)){w.push(0x86,0xFD);vi(v.length);v.forEach(val);w.push(0xFE)}
+  else{w.push(0x85);obj(v)}
+ }
+ function obj(o){for(const k of Object.keys(o)){str(k);val(o[k])}w.push(0xFF)}
+ B(te.encode('RTON'));B([1,0,0,0]);obj(root);B(te.encode('DONE'));
+ return new Uint8Array(w);
+}
+const $=id=>document.getElementById(id);
+const toast=(t,e)=>{let d=document.getElementById('toast');if(!d){d=document.createElement('div');d.id='toast';d.style.cssText='position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:92%;padding:10px 16px;border-radius:12px;color:#fff;z-index:99;font-size:14px';document.body.append(d)}
+ d.style.background=e?'#c0392b':'#2f6b17';d.textContent=t;d.style.display='block';clearTimeout(d._t);d._t=setTimeout(()=>d.style.display='none',6000)};
+const dl=async(name,data)=>{const bytes=typeof data==='string'?te.encode(data):data;
+ try{if(typeof claude!=='undefined'){const d=await claude.use('downloads');
+   if(!d)return toast('Downloads are not available in this view. Open the artifact in claude.ai while signed in.',1);
+   try{await d.save({filename:name,data:bytes});toast('Saved '+name)}
+   catch(e){if(e&&e.code==='rejected_extension'){await d.save({filename:name.replace(/\.[^.]+$/,'')+'.zip',data:zipStore([[name,bytes]])});toast('Saved as '+name.replace(/\.[^.]+$/,'')+'.zip \u2014 open the zip to get '+name)}else if(!e||e.code!=='declined')throw e}
+   return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes]));a.download=name;a.click()}
+ catch(e){toast('Download failed: '+((e&&e.message)||e),1)}};
+const readBuf=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(new Uint8Array(x.result));x.readAsArrayBuffer(f)});
+let lastName='file';
+const msg=(t,e)=>{$('cm').textContent=t;$('cm').className=e?'err':'mu'};
+$('r2j').onclick=async()=>{const f=$('fr').files[0];if(!f)return msg('Choose an RTON/DAT file',1);
+ try{lastName=f.name.replace(/\.[^.]+$/,'');$('out').value=JSON.stringify(rton2json(await readBuf(f)),null,2);msg('Converted '+f.name)}catch(e){msg(e.message,1)}};
+$('j2r').onclick=async()=>{const f=$('fj').files[0];if(!f)return msg('Choose a JSON file',1);
+ try{const j=JSON.parse(td.decode(await readBuf(f)));dl(f.name.replace(/\.[^.]+$/,'')+'.rton',json2rton(j),'application/octet-stream');msg('RTON downloaded')}catch(e){msg(e.message,1)}};
+$('pr').onclick=()=>{try{dl(lastName+'.rton',json2rton(JSON.parse($('out').value)),'application/octet-stream');msg('RTON downloaded')}catch(e){msg(e.message,1)}};
+$('dj').onclick=()=>dl(lastName+'.json',$('out').value,'application/json');
+
+// Plant editor
+let P=null,pn='PlantLevels';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('pf').onchange=async e=>{const f=e.target.files[0];if(!f)return;pn=f.name.replace(/\.[^.]+$/,'');
+ try{const b=await readBuf(f);P=td.decode(b.subarray(0,4))==='RTON'?rton2json(b):JSON.parse(td.decode(b));
+  if(!Array.isArray(P.objects))throw Error('No "objects" list found in this file');
+  $('ps').innerHTML=P.objects.map((o,i)=>`<option value="${i}">${esc((o.aliases||[i])[0])}</option>`).join('');
+  $('pe').classList.remove('hide');$('pm').textContent=P.objects.length+' entries loaded';render()}catch(x){$('pm').textContent=x.message;$('pm').className='err'}};
+$('ps').onchange=()=>render();
+function render(){
+ const o=P.objects[+$('ps').value],dd=o.objdata||{},h=[];
+ for(const k of Object.keys(dd)){const v=dd[k];
+  if(typeof v==='number'||typeof v==='string')h.push(`<div class="f"><label>${esc(k)}</label><input data-k="${esc(k)}" value="${esc(v)}" ${typeof v==='number'?'type="number" step="any"':''}></div>`);
+  else if(Array.isArray(v)&&v.every(x=>typeof x==='number'))h.push(`<div class="f"><label>${esc(k)} <span class="mu">(by level)</span></label><div class="nums">${v.map((x,i)=>`<input type="number" step="any" data-k="${esc(k)}" data-i="${i}" value="${x}">`).join('')}</div></div>`);
+  else h.push(`<div class="f"><label>${esc(k)} <span class="mu">(JSON)</span></label><textarea data-k="${esc(k)}" data-j="1" style="height:70px">${esc(JSON.stringify(v,null,1))}</textarea></div>`)}
+ $('pfields').innerHTML=h.join('')||'<p class="mu">This entry has no objdata.</p>';
+}
+$('pfields').oninput=e=>{const t=e.target,o=P.objects[+$('ps').value].objdata,k=t.dataset.k;if(!k)return;
+ if(t.dataset.j){try{o[k]=JSON.parse(t.value);t.style.outline=''}catch(_){t.style.outline='2px solid #d33'}}
+ else if(t.dataset.i!==undefined)o[k][+t.dataset.i]=+t.value;
+ else o[k]=typeof o[k]==='number'?+t.value:t.value};
+$('ba').onclick=()=>{const k=$('bf').value.trim(),op=$('bo').value,x=parseFloat($('bv').value);if(!k||isNaN(x))return;
+ const f=n=>op==='set'?x:op==='add'?n+x:n*x;
+ const list=$('bs').value==='all'?P.objects:[P.objects[+$('ps').value]];let c=0;
+ for(const o of list){const v=o.objdata&&o.objdata[k];
+  if(typeof v==='number'){o.objdata[k]=f(v);c++}else if(Array.isArray(v)&&v.every(n=>typeof n==='number')){o.objdata[k]=v.map(f);c++}}
+ $('pm').textContent=c+' field(s) changed';$('pm').className='mu';render()};
+$('pdj').onclick=()=>dl(pn+'.json',JSON.stringify(P,null,2),'application/json');
+$('pdr').onclick=()=>{try{dl(pn+'.rton',json2rton(P),'application/octet-stream')}catch(e){$('pm').textContent=e.message}};
+
+// Plant editor v2: finds every stat anywhere in objdata
+let SS=[],FL='';
+const CH=[['All',''],['Damage','dam'],['Sun cost','cost'],['Health','health|toughness|hp'],['Recharge','recharge|cooldown|interval'],['Sun made','sun'],['Upgrades','upgrade|tier|mastery|seed|coin']];
+function scan(o,path,out,name){
+ if(o===null||typeof o!=='object')return;
+ const nm=typeof o.Name==='string'?o.Name:typeof o.StatName==='string'?o.StatName:typeof o.Type==='string'?o.Type:name;
+ for(const k of Object.keys(o)){const v=o[k],p=path.concat(k);
+  if(typeof v==='number')out.push({o,k,p,nm});
+  else if(typeof v==='string'&&!Array.isArray(o))out.push({o,k,p,nm,str:1});
+  else if(Array.isArray(v)&&v.length&&v.every(x=>typeof x==='number'))out.push({o,k,p,nm,arr:1});
+  else if(v&&typeof v==='object')scan(v,p,out,nm);}
+}
+const lab=s=>(s.p[0]==='FloatStats'&&s.nm&&s.p[2]==='Values')?s.nm:s.p.join(' \u203a ')+(s.nm&&!s.p.includes(s.nm)?' ['+s.nm+']':'');
+function render(){
+ const o=P.objects[+$('ps').value];SS=[];scan(o.objdata||{},[],SS,'');
+ const q=$('pq').value.toLowerCase(),re=FL?new RegExp(FL,'i'):null;
+ $('pfields').innerHTML=SS.map((s,n)=>({s,n,t:lab(s)})).filter(x=>(!re||re.test(x.t))&&x.t.toLowerCase().includes(q)).map(({s,n,t})=>{
+  const v=s.o[s.k],a=`data-n="${n}"`;
+  const inp=s.arr?`<div class="nums">${v.map((x,i)=>`<input type="number" step="any" ${a} data-i="${i}" title="Level ${i+1}" value="${x}">`).join('')}</div>`:s.str?`<input ${a} value="${esc(v)}">`:`<input type="number" step="any" ${a} value="${v}">`;
+  return `<div class="f"><label>${esc(t)}${s.arr?' <span class="mu">(levels 1\u2013'+v.length+')</span>':''}</label>${inp}</div>`}).join('')||'<p class="mu">No matching stats. Try All, or search another word.</p>';
+}
+$('pc').innerHTML=CH.map((c,i)=>`<button class="b" data-f="${i}" style="opacity:${i?.6:1}">${c[0]}</button>`).join('');
+$('pc').onclick=e=>{const i=e.target.dataset.f;if(i===undefined)return;FL=CH[+i][1];[...$('pc').children].forEach((b,j)=>b.style.opacity=j==i?1:.6);render()};
+$('pq').oninput=render;
+$('pfields').oninput=e=>{const t=e.target,s=SS[+t.dataset.n];if(!s)return;
+ if(s.arr)s.o[s.k][+t.dataset.i]=+t.value;else s.o[s.k]=s.str?t.value:+t.value};
+$('ba').onclick=()=>{const k=$('bf').value.trim().toLowerCase(),op=$('bo').value,x=parseFloat($('bv').value);if(!k||isNaN(x))return;
+ const f=n=>op==='set'?x:op==='add'?n+x:n*x,list=$('bs').value==='all'?P.objects:[P.objects[+$('ps').value]];let c=0;
+ for(const o of list){const L=[];scan(o.objdata||{},[],L,'');
+  for(const s of L){if(s.str||!lab(s).toLowerCase().includes(k))continue;s.o[s.k]=s.arr?s.o[s.k].map(f):f(s.o[s.k]);c++}}
+ $('pm').textContent=c+' stat(s) changed';$('pm').className='mu';render()};
+
+// Shop editor
+let SH=null,sn='StoreCommodityFeatures';
+const CATS=['Plants','Upgrade','Gem','Coin','Zen'];
+const tpl=c=>c==='Plants'?{CommodityType:'plant',CommodityName:'',CurrencyType:'gem',CurrencyRequired:25}:c==='Gem'?{CommodityType:'gem',CommodityCount:10,CurrencyType:'coin',CurrencyRequired:1000,StackLevel:1,CommodityDisplayName:{en:'Gem Pack'}}:Object.assign({CommodityType:c.toLowerCase(),CurrencyType:'gem',CurrencyRequired:0},(SH[c]&&SH[c][0])?JSON.parse(JSON.stringify(SH[c][0])):{});
+const smsg=(t,e)=>{$('sm').textContent=t;$('sm').className=e?'err':'mu'};
+function shopOpen(o){SH=o;$('sc').innerHTML=CATS.map(c=>`<option value="${c}">${c}</option>`).join('');$('se').classList.remove('hide');shopRender()}
+function shopRender(){
+ const c=$('sc').value,L=SH[c]||[];
+ $('sl').innerHTML=`<p class="mu">${c}: ${L.length} entries</p>`+L.map((e,i)=>`<div class="f"><div class="row"><b>#${i+1} ${esc(e.CommodityName||e.CommodityType||'')}</b><button class="b" data-del="${i}">Delete</button></div>`+Object.keys(e).map(k=>{const v=e[k],a=`data-i="${i}" data-k="${esc(k)}"`;
+  const inp=k==='CurrencyType'?`<select ${a}>${['gem','coin'].map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`
+  :typeof v==='number'?`<input type="number" step="any" ${a} value="${v}">`
+  :typeof v==='string'?`<input ${a} value="${esc(v)}">`
+  :`<textarea ${a} data-j="1" style="height:60px">${esc(JSON.stringify(v))}</textarea>`;
+  return `<div class="row"><label style="min-width:150px;font-weight:600">${esc(k)}</label>${inp}</div>`}).join('')+'</div>').join('');
+}
+$('sc').onchange=shopRender;
+$('sn').onclick=()=>shopOpen({Plants:[],Upgrade:[],Gem:[],Coin:[],Zen:[]});
+$('sf').onchange=async e=>{const f=e.target.files[0];if(!f)return;sn=f.name.replace(/\.[^.]+$/,'');
+ try{const b=await readBuf(f);const o=td.decode(b.subarray(0,4))==='RTON'?rton2json(b):JSON.parse(td.decode(b));
+  if(!CATS.some(c=>Array.isArray(o[c])))throw Error('No Plants/Upgrade/Gem/Coin/Zen lists found — this file uses a different shop layout. Use the converter tab to view it as JSON.');
+  shopOpen(o);smsg('Loaded '+f.name)}catch(x){smsg(x.message,1)}};
+$('sl').oninput=e=>{const t=e.target,k=t.dataset.k;if(!k)return;const o=SH[$('sc').value][+t.dataset.i];
+ if(t.dataset.j){try{o[k]=JSON.parse(t.value);t.style.outline=''}catch(_){t.style.outline='2px solid #d33'}}
+ else o[k]=t.type==='number'?+t.value:t.value};
+$('sl').onclick=e=>{const i=e.target.dataset.del;if(i===undefined)return;SH[$('sc').value].splice(+i,1);shopRender()};
+$('sa').onclick=()=>{const c=$('sc').value;(SH[c]=SH[c]||[]).push(tpl(c));shopRender()};
+$('sb').onclick=()=>{const c=$('sc').value,op=$('sbo').value,v=$('sbv').value,x=parseFloat(v);let n=0;
+ for(const e of SH[c]||[]){if(op==='cur'){if(v==='gem'||v==='coin'){e.CurrencyType=v;n++}}
+  else if(typeof e.CurrencyRequired==='number'&&(op==='free'||!isNaN(x))){e.CurrencyRequired=op==='free'?0:op==='set'?x:e.CurrencyRequired*x;n++}}
+ smsg(n+' entr'+(n===1?'y':'ies')+' changed',!n);shopRender()};
+$('sdj').onclick=()=>dl(sn+'.json',JSON.stringify(SH,null,2),'application/json');
+$('sdr').onclick=()=>{try{dl(sn+'.rton',json2rton(SH),'application/octet-stream')}catch(e){smsg(e.message,1)}};
+
+// Tabs
+// Pictures: your own images if loaded, otherwise a coloured initials badge
+const ICONS={},PK=[];
+try{Object.assign(ICONS,JSON.parse(localStorage.getItem('pvzIcons')||'{}'))}catch(_){}
+function icon(t){const k=t.split(' \u00b7 ')[0].toLowerCase().replace(/[^a-z0-9]/g,'');
+ if(ICONS[k]){const i=document.createElement('img');i.src=ICONS[k];i.alt='';return i}
+ let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))%360;
+ const d=document.createElement('div');d.className='av';d.style.background=`hsl(${h} 45% 40%)`;d.textContent=(t[0]||'?').toUpperCase()+(t[1]||'').toLowerCase();return d}
+const shrink=f=>new Promise(r=>{const x=new FileReader();x.onerror=()=>r(null);x.onload=()=>{const im=new Image();im.onerror=()=>r(null);
+ im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),s=Math.min(64/im.width,64/im.height);g.drawImage(im,(64-im.width*s)/2,(64-im.height*s)/2,im.width*s,im.height*s);r(c.toDataURL('image/png'))};im.src=x.result};x.readAsDataURL(f)});
+$('pi').onchange=async e=>{let n=0;for(const f of e.target.files){const u=await shrink(f);if(u){ICONS[f.name.replace(/\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9]/g,'')]=u;n++}}
+ try{localStorage.setItem('pvzIcons',JSON.stringify(ICONS))}catch(_){}
+ PK.forEach(f=>f());$('pm').textContent=n+' picture(s) loaded';$('pm').className='mu'};
+
+// Card picker: replaces a <select> with a searchable grid of chips
+function picker(sel,noSearch){
+ const box=document.createElement('div');box.className='pk';sel.after(box);sel.classList.add('hide');
+ const s=document.createElement('input');s.className='pks';s.placeholder='Find…';if(noSearch)s.classList.add('hide');
+ const g=document.createElement('div');g.className='pkg';box.append(s,g);
+ const draw=()=>{const f=s.value.toLowerCase();g.innerHTML='';[...sel.options].forEach(o=>{if(!(o.text+' '+(o.dataset.code||'')).toLowerCase().includes(f))return;
+  const b=document.createElement('button');b.type='button';b.className='chip'+(o.value===sel.value?' on':'');b.append(icon(o.dataset.code||o.text),document.createTextNode(o.text));b.title=o.dataset.code||o.text;
+  b.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event('change'))};g.append(b)});
+  if(!g.children.length)g.innerHTML='<span class="mu">Nothing found</span>'};
+ PK.push(draw);s.oninput=draw;sel.addEventListener('change',draw);new MutationObserver(draw).observe(sel,{childList:true});draw();
+}
+picker($('ps'));picker($('sc'),1);
+
+// Starter templates: every editor opens ready to edit, no file needed.
+// Placeholder values — NOT the game's real stats.
+const lv=(b,s)=>Array.from({length:10},(_,i)=>Math.round(b*(1+s*i)*100)/100);
+const DEFP=()=>({'#comment':'Plant leveling data (starter template, placeholder values)',objects:allPlants().map(([n])=>({aliases:[n],objclass:'PlantLevelStats',objdata:{FloatStats:[{Name:'Cost',Values:lv(100,0)},{Name:'PacketCooldown',Values:lv(5,-.03)}]}}))});
+const DEFS=()=>({Plants:[{CommodityType:'plant',CommodityName:'snowpea',CurrencyType:'gem',CurrencyRequired:25}],Upgrade:[],Gem:[{CommodityType:'gem',CommodityCount:10,CurrencyType:'coin',CurrencyRequired:1000,StackLevel:1,CommodityDisplayName:{en:'Gem Pack'}}],Coin:[],Zen:[]});
+const DEFL=()=>({version:1,objects:[
+ {aliases:['LevelDef'],objclass:'LevelDefinition',objdata:{Description:'My level',LevelNumber:1,StageModule:'RTID(TutorialStage@LevelModules)'}},
+ {aliases:['SeedBank'],objclass:'SeedBankProperties',objdata:{PresetPlantList:[{Level:-1,PlantType:'peashooter'}],SelectionMethod:'chooser'}},
+ {aliases:['NewWaves'],objclass:'WaveManagerModuleProperties',objdata:{WaveManagerProps:'RTID(WaveManagerProps@CurrentLevel)'}},
+ {aliases:['WaveManagerProps'],objclass:'WaveManagerProperties',objdata:{FlagWaveInterval:1,WaveCount:1,Waves:[['RTID(Wave1@CurrentLevel)']]}},
+ {aliases:['Wave1'],objclass:'SpawnZombiesJitteredWaveActionProps',objdata:{}}]});
+const DEFQ=()=>({objects:[{aliases:['MyEvent'],objclass:'EventData',objdata:{Name:'My event',StartDate:'2026-12-10',EndDate:'2026-12-17',RewardGems:50,RewardCoins:1000}}]});
+function plantStart(){P=DEFP();pn='PlantLevels';$('ps').innerHTML=P.objects.map((o,i)=>`<option value="${i}">${esc(o.aliases[0])}</option>`).join('');$('pe').classList.remove('hide');$('pm').textContent='Starter template \u2014 placeholder values, not the game\'s real stats';$('pm').className='mu';render()}
+$('pst').onclick=plantStart;
+$('sn').textContent='Reset to starter';$('sn').onclick=()=>shopOpen(DEFS());shopOpen(DEFS());
+
+// Plant library: code names found in public sources, plus any name in your files or typed by you
+const PLANTS=[['peashooter','Peashooter'],['sunflower','Sunflower'],['wallnut','Wall-nut'],['potatomine','Potato Mine'],['bloomerang','Bloomerang'],['cabbagepult','Cabbage-pult'],['iceburg','Iceberg Lettuce'],['gravebuster','Grave Buster'],['twinsunflower','Twin Sunflower'],['bonkchoy','Bonk Choy'],['repeater','Repeater'],['snowpea','Snow Pea'],['kernelpult','Kernel-pult'],['snapdragon','Snapdragon'],['powerlily','Power Lily'],['peavine','Pea Vine'],['pokra','Pokra'],['megagatling','Mega Gatling Pea'],['shinevine','Shine Vine'],['imppear','Imp Pear'],['stickybombrice','Stickybomb Rice'],['heathseeker','Heath Seeker'],['draftodil','Draftodil'],['turkeypult','Turkey-pult'],['blockoli','Blockoli'],['pyrevine','Pyre Vine'],['explodeovine','Explode-o-vine'],['headbutterlettuce','Headbutter Lettuce'],['tigergrass','Tigergrass'],['rhubarbarian','Rhubarbarian'],['shadowpeashooter','Shadow Peashooter'],['gloomvine','Gloom Vine'],['teleportatomine','Teleportato Mine'],['appeasemint','Appease-mint'],['spearmint','Spear-mint']];
+const MORE=`spikeweed:Spikeweed;coconutcannon:Coconut Cannon;cherry_bomb:Cherry Bomb;springbean:Spring Bean;spikerock:Spikerock;threepeater:Threepeater;squash:Squash;splitpea:Split Pea;chilibean:Chili Bean;torchwood:Torchwood;lightningreed:Lightning Reed;tallnut:Tall-nut;jalapeno:Jalapeno;peapod:Pea Pod;melonpult:Melon-pult;wintermelon:Winter Melon;imitater:Imitater;marigold:Marigold;laser_bean:Laser Bean;blover:Blover;citron:Citron;empea:E.M.Peach;starfruit:Starfruit;holonut:Infi-nut;magnifyinggrass:Magnifying Grass;powerplant:Tile Turnip;hypnoshroom:Hypno-shroom;sunshroom:Sun-shroom;puffshroom:Puff-shroom;fumeshroom:Fume-shroom;sunbean:Sun Bean;magnetshroom:Magnet-shroom;peanut:Pea-nut;chomper:Chomper;lilypad:Lily Pad;tanglekelp:Tangle Kelp;bowlingbulb:Bowling Bulb;ghostpepper:Ghost Pepper;homingthistle:Homing Thistle;guacodile:Guacodile;banana:Banana Launcher;sweetpotato:Sweet Potato;sapfling:Sap-fling;hurrikale:Hurrikale;hotpotato:Hot Potato;pepperpult:Pepper-pult;chardguard:Chard Guard;firepeashooter:Fire Peashooter;stunion:Stunion;xshot:Rotobaga;dandelion:Dandelion;lavaguava:Lava Guava;redstinger:Red Stinger;akee:A.K.E.E.;endurian:Endurian;toadstool:Toadstool;stallia:Stallia;goldleaf:Gold Leaf;strawburst:Strawburst;cactus:Cactus;phatbeet:Phat Beet;celerystalker:Celery Stalker;thymewarp:Thyme Warp;electricblueberry:Electric Blueberry;garlic:Garlic;sporeshroom:Spore-shroom;intensivecarrot:Intensive Carrot;jackolantern:Jack O' Lantern;grapeshot:Grapeshot;primalpeashooter:Primal Peashooter;primalwallnut:Primal Wall-nut;perfumeshroom:Perfume-shroom;coldsnapdragon:Cold Snapdragon;primalsunflower:Primal Sunflower;primalpotatomine:Primal Potato Mine;shrinkingviolet:Shrinking Violet`.split(';').map(s=>{const i=s.indexOf(':');return [s.slice(0,i),s.slice(i+1)]});
+// Tier order: peashooter first, then roughly the order plants appear in game; newest plants last
+const EARLY=['peashooter','sunflower','wallnut','potatomine','cabbagepult','bloomerang','iceburg','gravebuster','bonkchoy','repeater','twinsunflower','snowpea','cherry_bomb','kernelpult','squash','spikeweed','chomper','coconutcannon'];
+const ORD=[...new Set([...EARLY,...PLANTS.slice(0,15).map(p=>p[0]),...MORE.map(p=>p[0]),...PLANTS.slice(15).map(p=>p[0])])];
+let EXTRA=[];try{EXTRA=JSON.parse(localStorage.getItem('pvzRoster')||'[]')}catch(_){}
+const allPlants=()=>{const m=new Map([...PLANTS,...MORE,...EXTRA]);(P&&P.objects||[]).forEach(o=>{const a=o.aliases&&o.aliases[0];if(a&&!m.has(a))m.set(a,a)});const ix=c=>{const i=ORD.indexOf(c);return i<0?1e6:i};return [...m].sort((a,b)=>ix(a[0])-ix(b[0])||a[1].localeCompare(b[1]))};
+function plantAdder(box,onPick,reg,list){
+ box.className='pk';box.innerHTML='<input class="pks" placeholder="Search, or type a code name…"><div class="pkg"></div>';
+ const s=box.firstChild,g=box.lastChild,cl=v=>v.trim().toLowerCase().replace(/\s+/g,'');
+ const draw=()=>{const f=s.value.trim().toLowerCase();g.innerHTML='';
+  const L=(list||allPlants)().filter(([c,n])=>!f||c.includes(cl(f))||n.toLowerCase().includes(f));
+  L.forEach(([c,n])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.append(icon(c),document.createTextNode(n));b.title=c;b.onclick=()=>onPick(c);g.append(b)});
+  if(f&&!L.some(([c])=>c===cl(f))){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent='+ Use \u201c'+cl(f)+'\u201d as a code name';b.onclick=()=>onPick(cl(f));g.append(b)}};
+ s.oninput=draw;s.onkeydown=e=>{if(e.key==='Enter'&&s.value.trim()){e.preventDefault();onPick(cl(s.value))}};
+ if(reg)PK.push(draw);draw();
+}
+plantAdder($('pp1'),c=>{let i=P.objects.findIndex(o=>o.aliases&&o.aliases[0]===c),msg='Selected '+c;
+ if(i<0){const src=P.objects[+$('ps').value]||P.objects[0],n=src?JSON.parse(JSON.stringify(src)):{aliases:[c],objclass:'PlantLevelData',objdata:{}};n.aliases=[c];P.objects.push(n);i=P.objects.length-1;
+  $('ps').innerHTML=(N=>P.objects.map((o,j)=>`<option value="${j}" data-code="${esc((o.aliases||[''])[0])}">${esc(N.get((o.aliases||[''])[0])||(o.aliases||[j])[0])}</option>`).join(''))(new Map(allPlants()));msg='Added '+c+' with a copy of the previously selected plant\'s stats \u2014 edit them below'}
+ $('ps').value=String(i);$('ps').dispatchEvent(new Event('change'));$('pm').textContent=msg;$('pm').className='mu'},1);
+plantAdder($('pp2'),c=>{(SH.Plants=SH.Plants||[]).push({CommodityType:'plant',CommodityName:c,CurrencyType:'gem',CurrencyRequired:25});$('sc').value='Plants';$('sc').dispatchEvent(new Event('change'));smsg('Added '+c+' to Plants')},1);
+let LF=null;document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches('.fl input:not([type=number])'))LF=t});
+function qX(D,box){box.innerHTML='<b>Plant code names</b> <span class="mu">click a text field below, then tap a plant to type its code name into it</span><div class="pp"></div>';
+ plantAdder(box.querySelector('.pp'),c=>{if(LF&&LF.isConnected){LF.value=c;LF.dispatchEvent(new Event('input',{bubbles:true}))}})}
+
+$('pfree').onclick=()=>{let c=0;const nm=new Set();
+ for(const o of P.objects){const L=[];scan(o.objdata||{},[],L,'');
+  for(const s of L){if(s.str)continue;const t=lab(s);
+   const hit=(/cost/i.test(t)&&!/upgrade|coin|gem|seed|mastery|xp|food|price/i.test(t))||(/recharge|cooldown/i.test(t)&&!/shot|shoot|fire|attack|interval|food/i.test(t));
+   if(hit){s.o[s.k]=s.arr?s.o[s.k].map(()=>0):0;c++;nm.add(s.p[s.p.length-1])}}}
+ $('pm').textContent=c?`Set ${c} stat(s) to 0 across all plants: ${[...nm].join(', ')}`:'No sun-cost or recharge stats found in this file';$('pm').className=c?'mu':'err';render()};
+const addGems=(n,price,cur)=>{(SH.Gem=SH.Gem||[]).push({CommodityType:'gem',CommodityCount:n,CurrencyType:cur,CurrencyRequired:price,StackLevel:1,CommodityDisplayName:{en:n.toLocaleString('en-US')+' Gems'}});
+ $('sc').value='Gem';$('sc').dispatchEvent(new Event('change'));smsg('Added a '+n.toLocaleString('en-US')+'-gem pack ('+(price?price.toLocaleString('en-US')+' '+cur+'s':'free')+')')};
+$('gq').onclick=e=>{const g=e.target.dataset.g;if(g)addGems(+g,0,'coin')};
+$('gadd').onclick=()=>{const n=Math.round(+$('ga').value),p=Math.max(0,+$('gpr').value||0);if(!(n>0))return smsg('Enter a gem amount above 0',1);addGems(n,p,$('gc').value)};
+// ===== Plant editor v3: files, views, undo, changed, spread, levels, copy, compare =====
+document.head.insertAdjacentHTML('beforeend','<style>.f.chg,td.chg{background:rgba(255,200,0,.18);border-color:#e0a800}.chgi{background:rgba(255,200,0,.28)}table{border-collapse:collapse;font-size:13px}td,th{border:1px solid var(--bd);padding:2px 4px;white-space:nowrap}td input{width:66px}</style>');
+const FN=['PlantLevels','PlantProperties','PlantPowerUps','PlantMastery'],FS={};
+let cur='PlantLevels',VW='cards',PF='all',DRT=false;
+const J=x=>JSON.stringify(x),cl9=v=>+Math.max(-1e9,Math.min(1e9,v)).toFixed(4);
+function mkStarter(f){const E=(cls,d)=>({objects:allPlants().map(([c])=>({aliases:[c],objclass:cls,objdata:d()}))});
+ if(f==='PlantLevels')return DEFP();
+ if(f==='PlantProperties')return E('PlantProperties',()=>({ShootInterval:1.5,Cooldown:5,SunCost:100,Toughness:300}));
+ if(f==='PlantPowerUps')return E('PlantPowerUpData',()=>({ToughnessBonus:lv(10,.1),DamageBonus:lv(10,.1)}));
+ return{objects:[{aliases:['mastery'],objclass:'PlantMasteryData',objdata:{CoinCost:lv(1000,.2),XPCost:lv(100,.2)}}]}}
+const lvls=o=>{const L=[];scan(o.objdata||{},[],L,'');return Math.max(0,...L.filter(s=>s.arr).map(s=>s.o[s.k].length))};
+const alias=o=>(o.aliases||[''])[0];
+const OR=()=>JSON.parse(FS[cur].O);
+const chgd=(o,or)=>{const r=or.objects.find(x=>alias(x)===alias(o));return !r||J(r.objdata)!==J(o.objdata)};
+const snap=()=>{const u=FS[cur].U;u.push(J(P));if(u.length>60)u.shift()};
+const chipH=(t,on,k,v)=>`<button class="chip${on?' on':''}" data-${k}="${v===undefined?t:v}">${t}</button>`;
+$('pq').parentNode.insertAdjacentHTML('beforebegin',`<div class="row" id="pft"></div>
+<div class="row"><span id="pvt"></span><input id="plv" type="number" min="1" value="1" style="width:60px" title="Level"><button class="b" id="pun">\u21b6 Undo</button><button class="b" id="pcp">Compare with original</button></div>
+<div class="row"><span id="plf"></span></div>
+<div class="row">Levels for this plant: <input id="pnl" type="number" min="1" max="99" style="width:64px"><button class="b" id="pnlb">Apply</button><details><summary class="chip" style="display:inline-block">Take values from another plant</summary><select id="tk"></select><button class="b" id="tkb">Copy values</button></details></div>
+<div id="pcmp" class="pk hide" style="max-height:240px;overflow:auto"></div>`);
+picker($('tk'));
+$('bo').innerHTML='<option value="set">Set for all</option><option value="add">Add</option><option value="sub">Subtract</option><option value="mul">Multiply by</option><option value="div">Divide by</option><option value="spr">Spread evenly to\u2026</option>';
+$('bv').insertAdjacentHTML('afterend',' levels <input id="lf" type="number" min="1" placeholder="1" style="width:58px"> to <input id="lt" type="number" min="1" placeholder="all" style="width:58px">');
+function bar(){$('pft').innerHTML=FN.map(f=>chipH(f,f===cur,'f')).join('');
+ $('pvt').innerHTML=[['cards','Cards'],['level','By level'],['table','Table']].map(([v,t])=>chipH(t,v===VW,'v',v)).join('');
+ $('plf').innerHTML=[['all','All plants'],['chg','Changed'],['10','10 lvl'],['15','15 lvl'],['20','20 lvl']].map(([v,t])=>chipH(t,v===PF,'p',v)).join('');
+ $('plv').style.display=VW==='level'?'':'none';$('pdr').textContent='Download '+cur+'.rton';$('pdj').textContent='Download JSON'}
+function fillPlants(){const or=OR(),old=$('ps').value,N=new Map(allPlants());
+ $('ps').innerHTML=P.objects.map((o,i)=>[o,i]).filter(([o])=>PF==='all'||(PF==='chg'?chgd(o,or):lvls(o)===+PF)).map(([o,i])=>`<option value="${i}" data-code="${esc(alias(o))}">${esc(N.get(alias(o))||alias(o)||i)}</option>`).join('');
+ if([...$('ps').options].some(x=>x.value===old))$('ps').value=old;
+ $('tk').innerHTML=P.objects.map((o,i)=>`<option value="${i}" data-code="${esc(alias(o))}">${esc(N.get(alias(o))||alias(o)||i)}</option>`).join('')}
+function switchFile(f,msg){cur=f;if(!FS[f]){const o=mkStarter(f);FS[f]={P:o,O:J(o),U:[]};msg='Starter template \u2014 placeholder values, not the game\'s real stats'}
+ P=FS[f].P;pn=f;fillPlants();bar();$('pe').classList.remove('hide');render();if(msg){$('pm').textContent=msg;$('pm').className='mu'}}
+const inp1=(s,n,i)=>{const v=i===undefined?s.o[s.k]:s.o[s.k][i],a=`data-n="${n}"${i===undefined?'':` data-i="${i}"`}`;return s.str?`<input ${a} value="${esc(v)}">`:`<input type="number" step="any" ${a} value="${v}">`};
+function render(){
+ const o=$('ps').options.length?P.objects[+$('ps').value]:null;
+ if(!o){$('pfields').innerHTML='<p class="mu">No plants in this view.</p>';return}
+ SS=[];scan(o.objdata||{},[],SS,'');$('pnl').value=lvls(o)||'';
+ const r=OR().objects.find(x=>alias(x)===alias(o)),OS=[];if(r)scan(r.objdata||{},[],OS,'');const OM=new Map(OS.map(s=>[lab(s),s]));
+ const q=$('pq').value.toLowerCase(),re=FL?new RegExp(FL,'i'):null;
+ const vis=SS.map((s,n)=>{const t=lab(s),b=OM.get(t);return{s,n,t,c:!b||J(b.o[b.k])!==J(s.o[s.k])}}).filter(x=>(!re||re.test(x.t))&&x.t.toLowerCase().includes(q)&&!(x.s.str&&x.s.p[0]==='FloatStats'));
+ let h='';
+ if(VW==='table'){const mx=Math.max(1,...vis.map(x=>x.s.arr?x.s.o[x.s.k].length:0));
+  h=`<div style="overflow:auto"><table><tr><th>Stat</th>${Array.from({length:mx},(_,i)=>`<th>${i+1}</th>`).join('')}</tr>`+vis.map(({s,n,t,c})=>`<tr><td${c?' class="chg"':''}>${esc(t)}</td>`+(s.arr?s.o[s.k].map((v,i)=>`<td>${inp1(s,n,i)}</td>`).join(''):`<td colspan="${mx}">${inp1(s,n)}</td>`)+'</tr>').join('')+'</table></div>'}
+ else if(VW==='level'){const L=Math.max(1,+$('plv').value||1)-1;
+  h=vis.filter(x=>!x.s.arr||L<x.s.o[x.s.k].length).map(({s,n,t,c})=>`<div class="f${c?' chg':''}"><label>${esc(t)}</label>${s.arr?inp1(s,n,L):inp1(s,n)}</div>`).join('')}
+ else h=vis.map(({s,n,t,c})=>`<div class="f${c?' chg':''}"><label>${esc(t)}${s.arr?` <span class="mu">(levels 1\u2013${s.o[s.k].length})</span>`:''}</label>${s.arr?`<div class="nums">${s.o[s.k].map((v,i)=>inp1(s,n,i)).join('')}</div>`:inp1(s,n)}</div>`).join('');
+ $('pfields').innerHTML=h||'<p class="mu">No matching stats.</p>';
+}
+$('pfields').onfocusin=()=>{DRT=false};
+$('pfields').oninput=e=>{const t=e.target,s=SS[+t.dataset.n];if(!s)return;if(!DRT){snap();DRT=true}
+ const v=cl9(+t.value);if(s.arr)s.o[s.k][+t.dataset.i]=v;else s.o[s.k]=s.str?t.value:v;t.classList.add('chgi')};
+$('pft').onclick=e=>{if(e.target.dataset.f)switchFile(e.target.dataset.f)};
+$('pvt').onclick=e=>{if(e.target.dataset.v){VW=e.target.dataset.v;bar();render()}};
+$('plf').onclick=e=>{if(e.target.dataset.p){PF=e.target.dataset.p;fillPlants();bar();render()}};
+$('plv').oninput=render;
+$('pun').onclick=()=>{const u=FS[cur].U;if(!u.length)return;P=FS[cur].P=JSON.parse(u.pop());fillPlants();render()};
+$('pst').onclick=()=>{delete FS[cur];switchFile(cur)};
+$('ba').onclick=()=>{const k=$('bf').value.trim().toLowerCase(),op=$('bo').value,x=parseFloat($('bv').value);if(isNaN(x))return;
+ const a=Math.max(1,+$('lf').value||1)-1,b=+$('lt').value||1e9;snap();let c=0;
+ const f=v=>cl9(op==='set'?x:op==='add'?v+x:op==='sub'?v-x:op==='mul'?v*x:op==='div'?(x?v/x:v):v);
+ for(const o of $('bs').value==='all'?P.objects:[P.objects[+$('ps').value]]){if(!o)continue;const L=[];scan(o.objdata||{},[],L,'');
+  for(const s of L){if(s.str||!lab(s).toLowerCase().includes(k))continue;
+   if(s.arr){const A=s.o[s.k],e=Math.min(b,A.length)-1;if(op==='spr'){const f0=A[a],n=e-a;if(n>0)for(let i=a;i<=e;i++)A[i]=cl9(f0+(x-f0)*(i-a)/n)}else for(let i=a;i<=e;i++)A[i]=f(A[i])}
+   else if(op!=='spr')s.o[s.k]=f(s.o[s.k]);c++}}
+ $('pm').textContent=c+' stat(s) changed';$('pm').className='mu';render()};
+const pfr=$('pfree').onclick;$('pfree').onclick=()=>{snap();pfr()};
+$('pnlb').onclick=()=>{const n=Math.max(1,Math.min(99,+$('pnl').value|0)),o=P.objects[+$('ps').value];if(!o)return;snap();const L=[];scan(o.objdata||{},[],L,'');
+ for(const s of L)if(s.arr){const A=s.o[s.k];if(n<A.length)A.length=n;else{const d=A.length>1?A[A.length-1]-A[A.length-2]:0;while(A.length<n)A.push(cl9(A[A.length-1]+d))}}
+ render()};
+$('tkb').onclick=()=>{const o=P.objects[+$('ps').value],src=P.objects[+$('tk').value];if(!o||!src)return;snap();const A=[],B=[];scan(o.objdata||{},[],A,'');scan(src.objdata||{},[],B,'');
+ const M=new Map(B.map(s=>[s.p.join('>'),s])),sv=s=>s.o[s.k];let c=0;
+ for(const s of A){if(s.str)continue;const t=M.get(s.p.join('>'));if(!t||!!s.arr!==!!t.arr||t.str)continue;
+  if(s.arr){const n=sv(s).length,m=sv(t).length;s.o[s.k]=Array.from({length:n},(_,i)=>sv(t)[m===1||n===1?0:Math.round(i*(m-1)/(n-1))])}else s.o[s.k]=sv(t);c++}
+ $('pm').textContent='Copied '+c+' stat(s) from '+alias(src)+' (only stats with the same name)';$('pm').className='mu';render()};
+$('pcp').onclick=()=>{const bx=$('pcmp');if(!bx.classList.contains('hide')){bx.classList.add('hide');return}
+ const or=OR(),rows=[];
+ for(const o of P.objects){const a=alias(o),r=or.objects.find(x=>alias(x)===a);if(!r){rows.push(a+': new plant');continue}
+  const A=[],B=[];scan(o.objdata||{},[],A,'');scan(r.objdata||{},[],B,'');const M=new Map(B.map(s=>[lab(s),s]));
+  for(const s of A){const t=M.get(lab(s));if(t&&J(s.o[s.k])!==J(t.o[t.k]))rows.push(`${a} \u203a ${lab(s)}: ${J(t.o[t.k])} \u2192 ${J(s.o[s.k])}`)}}
+ bx.innerHTML=(rows.length?rows.slice(0,400).map(r=>`<div class="mu">${esc(r)}</div>`).join(''):'<span class="mu">No changes yet.</span>')+(rows.length>400?`<p class="mu">\u2026and ${rows.length-400} more</p>`:'');bx.classList.remove('hide')};
+$('pf').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ try{const b=await readBuf(f);const o=td.decode(b.subarray(0,4))==='RTON'?rton2json(b):JSON.parse(td.decode(b));if(!o||!Array.isArray(o.objects))throw Error('No "objects" list found in this file');
+  FS[cur]={P:o,O:J(o),U:[]};switchFile(cur,'Loaded '+f.name+' as '+cur)}catch(x){$('pm').textContent=x.message;$('pm').className='err'}e.target.value=''};
+$('pdj').onclick=()=>dl(cur+'.json',JSON.stringify(P,null,2),'application/json');
+$('pdr').onclick=()=>{try{dl(cur+'.rton',json2rton(P),'application/octet-stream')}catch(e){$('pm').textContent=e.message;$('pm').className='err'}};
+// Full roster import: read plant names from your own PlantTypes (or any plant file)
+$('pft').insertAdjacentHTML('beforebegin','<div class="row"><b>Full roster:</b> <input type="file" id="pri"><span class="mu">Import your PlantTypes file (PACKAGES/PLANTTYPES, .rton or .json) to add every plant in your game version.</span></div>');
+$('pri').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ try{const b=await readBuf(f);const o=td.decode(b.subarray(0,4))==='RTON'?rton2json(b):JSON.parse(td.decode(b));
+  const have=new Set(allPlants().map(x=>x[0])),add=[];
+  for(const x of (o.objects||[])){const t=x.objdata&&typeof x.objdata.TypeName==='string'?x.objdata.TypeName:null;if(t&&!have.has(t)){have.add(t);add.push([t,t])}}
+  if(!add.length)throw Error('No new plant names found (looking for objdata.TypeName in an objects list)');
+  EXTRA.push(...add);try{localStorage.setItem('pvzRoster',JSON.stringify(EXTRA))}catch(_){}
+  PK.forEach(g=>g());$('pm').textContent='Imported '+add.length+' new plant name(s). Press "Reset to starter" to build a list with every plant.';$('pm').className='mu'}
+ catch(x){$('pm').textContent=x.message;$('pm').className='err'}e.target.value=''};
+
+// OBB / batch tab
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=~0;for(let i=0;i<b.length;i++)c=CRCT[(c^b[i])&255]^(c>>>8);return ~c>>>0};
+function zipStore(files){const parts=[],cd=[];let off=0;const u16=n=>[n&255,(n>>8)&255],u32=n=>[n&255,(n>>8)&255,(n>>16)&255,(n>>>24)&255];
+ for(const [name,data] of files){const nb=te.encode(name),c=crc32(data),L=u32(data.length);
+  const lh=Uint8Array.from([0x50,0x4b,3,4,20,0,0,8,0,0,0,0,0x21,0,...u32(c),...L,...L,...u16(nb.length),0,0,...nb]);parts.push(lh,data);
+  cd.push(Uint8Array.from([0x50,0x4b,1,2,20,0,20,0,0,8,0,0,0,0,0x21,0,...u32(c),...L,...L,...u16(nb.length),0,0,0,0,0,0,0,0,0,0,0,0,...u32(off),...nb]));off+=lh.length+data.length}
+ const cs=cd.reduce((a,x)=>a+x.length,0);
+ return new Uint8Array(await0([...parts,...cd,Uint8Array.from([0x50,0x4b,5,6,0,0,0,0,...u16(files.length),...u16(files.length),...u32(cs),...u32(off),0,0])]))}
+function await0(ps){const n=ps.reduce((a,x)=>a+x.length,0),o=new Uint8Array(n);let p=0;for(const x of ps){o.set(x,p);p+=x.length}return o}
+$('t-obb').innerHTML=`<section><h2>OBB inspector</h2><div class="row"><input type="file" id="oi"></div><div id="oo" class="mu">Pick a .obb or .rsb file. It is only read (the first bytes), never uploaded or changed.</div>
+<p class="mu">PvZ 2's OBB holds an RSB archive, not a plain ZIP, so this page cannot unpack or repack it. Extract it with a tool such as PopStudio or QuickBMS, then use the batch converter below on the files inside, and repack with the same tool.</p></section>
+<section><h2>Batch RTON \u21c4 JSON converter</h2><div class="row"><input type="file" id="ob" multiple><button class="b" id="obg">Convert all &amp; download .zip</button></div><div id="obm" class="mu">Select many .rton and/or .json files. .rton becomes .json and .json becomes .rton; the results arrive in one zip.</div></section>`;
+$('oi').onchange=async e=>{const f=e.target.files[0];if(!f)return;const h=new Uint8Array(await f.slice(0,16).arrayBuffer()),m=String.fromCharCode(...h.slice(0,4)),mb=(f.size/1048576).toFixed(1)+' MB';
+ $('oo').textContent=m.startsWith('PK')?f.name+' ('+mb+'): ZIP archive. Any ZIP tool can open it.':m.toLowerCase()==='1bsr'?f.name+' ('+mb+'): RSB archive (PopCap resource bundle). Unpack it with PopStudio or QuickBMS.':f.name+' ('+mb+'): unknown format (starts with '+Array.from(h.slice(0,4)).map(x=>x.toString(16).padStart(2,'0')).join(' ')+').'};
+$('obg').onclick=async()=>{const fs=[...$('ob').files];if(!fs.length)return $('obm').textContent='Choose files first';const out=[],bad=[];
+ for(const f of fs){try{const b=await readBuf(f);if(td.decode(b.subarray(0,4))==='RTON')out.push([f.name.replace(/\.[^.]+$/,'')+'.json',te.encode(JSON.stringify(rton2json(b),null,2))]);
+  else out.push([f.name.replace(/\.[^.]+$/,'')+'.rton',json2rton(JSON.parse(td.decode(b)))])}catch(x){bad.push(f.name+': '+x.message)}}
+ $('obm').textContent=out.length+' converted'+(bad.length?'; failed: '+bad.join(' | '):'');if(out.length)dl('converted.zip',zipStore(out))};
+
+// No file pickers outside the converters. Everything starts from a built-in starter.
+$('pf').parentNode.remove();$('pri').parentNode.remove();
+$('pi').nextElementSibling.remove();$('pi').previousElementSibling.remove();$('pi').remove();
+$('sf').remove();$('sn').parentNode.nextElementSibling.innerHTML='A starter shop is ready to edit. Layout used: <code>Plants</code>, <code>Upgrade</code>, <code>Gem</code>, <code>Coin</code>, <code>Zen</code> lists of commodities. It is the only shop format I could find documented (a fan port), so the real game\'s may differ.';
+setTimeout(()=>{document.querySelectorAll('#t-level .fi,#t-quest .fi,#t-zombie .fi').forEach(x=>x.remove());
+document.querySelector('#t-level .row .mu').textContent='A starter level is ready. Seed-bank plants are editable at the top; waves, zombies and the lawn are editable entry by entry.';
+document.querySelector('#t-quest .row .mu').textContent='A starter event is ready. Values (rewards, dates, counts) are editable entry by entry; the real event file format is not verified.'},0);
+$('oi').closest('section').remove();
+const mkBar=(c,btns)=>{const b=document.createElement('div');b.className='bar';c.append(b);btns.forEach(x=>x&&b.append(x))};
+mkBar($('pe'),[$('pdj'),$('pdr')]);mkBar($('se'),[$('sdj'),$('sdr')]);
+setTimeout(()=>{for(const h of ['#t-level','#t-quest','#t-zombie']){const c=document.querySelector(h+' .ed');mkBar(c,[c.querySelector('.dj'),c.querySelector('.dr')])}},0);
+const loadPics=async fl=>{let n=0;for(const f of fl){if(!/^image\//.test(f.type))continue;const u=await shrink(f);if(u){ICONS[f.name.replace(/\.[^.]+$/,'').toLowerCase().replace(/[^a-z0-9]/g,'')]=u;n++}}
+ try{localStorage.setItem('pvzIcons',JSON.stringify(ICONS))}catch(_){}PK.forEach(g=>g());if(n){$('pm').textContent=n+' picture(s) loaded';$('pm').className='mu'}};
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();loadPics(e.dataTransfer.files)});
+$('pst').parentNode.insertAdjacentHTML('beforeend',' <span class="mu">Tip: drop plant images (named like peashooter.png) anywhere on the page to use them as pictures.</span>');
+
+// Two-screen plant editor: tile list -> separate page for the clicked plant
+document.head.insertAdjacentHTML('beforeend','<style>.phn{display:inline-flex;align-items:center;gap:10px;font-size:16pt;color:var(--ac);font-weight:bold;margin-left:10px}.phn .av,.phn img{width:48px;height:48px;border-radius:12px}</style>');
+{const pe=$('pe'),bar=pe.querySelector('.bar'),lst=document.createElement('div'),det=document.createElement('div');
+ lst.id='plist';det.id='pdet';det.className='hide';
+ det.innerHTML='<div class="row" id="phd"><button class="b" id="pback">\u2190 All plants</button><button class="b" id="pprev">\u2039 Prev</button><button class="b" id="pnext">Next \u203a</button><span class="phn" id="phn"></span></div>';
+ const mv=(a,...n)=>n.forEach(x=>x&&a.append(x));
+ mv(lst,$('pft'),$('plf').parentNode,$('ps').parentNode,$('pfree').parentNode,$('pp1').previousElementSibling,$('pp1'));
+ mv(det,$('pvt').parentNode,$('pnl').closest('.row'),$('bf').closest('.row'),$('pcmp'),$('pq').parentNode,$('pfields'));
+ pe.insertBefore(lst,bar);pe.insertBefore(det,bar);
+ const nm=()=>{const o=$('ps').options[$('ps').selectedIndex];return o?o.text:''},cd=()=>{const o=$('ps').options[$('ps').selectedIndex];return o?(o.dataset.code||o.text):''};
+ const open=()=>{lst.classList.add('hide');det.classList.remove('hide');const h=$('phn');h.innerHTML='';h.append(icon(cd()),document.createTextNode(nm()));{const s=document.createElement('small');s.className='mu';s.textContent=' code: '+cd();h.append(s)}render();scrollTo(0,0)};
+ const back=()=>{det.classList.add('hide');lst.classList.remove('hide');scrollTo(0,0)};
+ $('ps').addEventListener('change',open);$('pback').onclick=back;
+ const step=d=>{const s=$('ps'),i=s.selectedIndex+d;if(i>=0&&i<s.options.length){s.selectedIndex=i;s.dispatchEvent(new Event('change'))}};
+ $('pprev').onclick=()=>step(-1);$('pnext').onclick=()=>step(1);
+ $('pft').addEventListener('click',e=>{if(e.target.dataset.f)back()});
+}
+
+// Converter -> editors: edit your real converted file without any extra file picker
+$('dj').parentNode.insertAdjacentHTML('afterend','<div class="row"><b>Edit this JSON in:</b> <button class="b" data-go="plant">Plant Editor</button><button class="b" data-go="shop">Shop Editor</button><button class="b" data-go="level">Level Editor</button><button class="b" data-go="quest">Quest / Event Editor</button><button class="b" data-go="zombie">Zombie Editor</button></div>');
+$('dj').parentNode.nextElementSibling.onclick=e=>{const t=e.target.dataset.go;if(!t)return;
+ try{const o=JSON.parse($('out').value);if(!o||typeof o!=='object'||Array.isArray(o))throw Error('Convert a file first (the box needs a JSON object)');
+  if(t==='plant'){if(!Array.isArray(o.objects))throw Error('This file has no "objects" list, so the plant editor cannot read it');FS[cur]={P:o,O:J(o),U:[]};switchFile(cur,'Loaded your file as '+cur)}
+  else if(t==='shop'){if(!CATS.some(c=>Array.isArray(o[c])))throw Error('No Plants/Upgrade/Gem/Coin/Zen lists in this file');shopOpen(o);sn=lastName}
+  else $('t-'+t).load(o,lastName);
+  document.querySelector('nav button[data-t="'+t+'"]').click()}catch(x){toast(x.message,1)}};
+$('plist').insertAdjacentHTML('afterbegin','<div class="sum" id="psum"></div>');
+function updSum(){const or=OR(),ch=P.objects.filter(o=>chgd(o,or)).length;$('psum').innerHTML=`<div><b>${P.objects.length}</b><span>entries in ${cur}</span></div><div><b>${ch}</b><span>changed</span></div><div><b>${Math.max(0,...P.objects.map(lvls))}</b><span>max levels</span></div>`}
+const _fp=fillPlants;fillPlants=function(){_fp();updSum()};
+$('pback').addEventListener('click',()=>fillPlants());
+$('pnl').closest('.row').insertAdjacentHTML('afterend','<div class="row">Add a stat: <input id="asn" placeholder="e.g. Damage" size="16"><button class="b" id="asb">Add stat</button></div>');
+$('asb').onclick=()=>{const o=P.objects[+$('ps').value],n=$('asn').value.trim();if(!o||!n)return;snap();const d=o.objdata=o.objdata||{},k=Math.max(1,lvls(o)||10);
+ if(Array.isArray(d.FloatStats)){if(d.FloatStats.some(s=>s.Name===n))return toast('That stat already exists',1);d.FloatStats.push({Name:n,Values:Array(k).fill(0)})}
+ else if(d[n]===undefined)d[n]=Array(k).fill(0);else return toast('That stat already exists',1);
+ $('asn').value='';render()};
+
+switchFile('PlantLevels');
+
+// Zombies: only code names found in public sources; type any other code name yourself
+const ZOM=[['tutorial_flag_veteran','Rally Zombie'],['egypt_flag_veteran','Egypt Rally Zombie'],['explorer_veteran','Torchlight Zombie'],['newspaper_veteran','Sunday Edition Zombie'],['mummy_armor4','Pyramid-Head Zombie'],['tutorial_armor4','Brickhead Zombie'],['lostcity_jane','Parasol Zombie']];
+const NM=new Map(ZOM);
+const DEFZ=()=>({objects:ZOM.map(([c])=>({aliases:[c],objclass:'ZombieProperties',objdata:{Hitpoints:190,Speed:0.4,EatDPS:100,ArmorHitpoints:0}}))});
+function zX(D,box,redo,refill){box.innerHTML='<b>Add a zombie</b>';const d=document.createElement('div');box.append(d);
+ plantAdder(d,c=>{let i=D.objects.findIndex(o=>(o.aliases||[''])[0]===c);
+  if(i<0){const src=D.objects[D.objects.length-1],n=src?JSON.parse(JSON.stringify(src)):{aliases:[c],objclass:'ZombieProperties',objdata:{}};n.aliases=[c];D.objects.push(n);i=D.objects.length-1}
+  refill(i)},0,()=>ZOM)}
+
+// Generic entry editor (Level + Quest/Event)
+function mkEd(host,title,hint,extra,def){
+ host.innerHTML=`<section><h2>${title}</h2><div class="row"><button class="b st">Reset to starter</button> <input type="file" class="fi"><span class="mu">${hint}</span></div><div class="hide ed"><div class="ex"></div><div class="row"><select class="sel"></select><input class="qs" placeholder="Search values…" size="14"><button class="b dup">Duplicate entry</button><button class="b del">Delete entry</button></div><div class="row"><button class="b dj">Download JSON</button><button class="b dr">Download RTON</button></div><div class="fl"></div><details><summary>Raw JSON of this entry</summary><textarea class="raw"></textarea><button class="b ap">Apply JSON</button></details></div><div class="mm mu"></div></section>`;
+ const q=s=>host.querySelector(s);let D=null,nm='file',E=[],L=[];picker(q('.sel'));
+ const m=(t,e)=>{q('.mm').textContent=t;q('.mm').className='mm '+(e?'err':'mu')};
+ function fill(k){E=Array.isArray(D.objects)?D.objects.map(o=>({o,r:o.objdata&&typeof o.objdata==='object'?o.objdata:o,a:(o.aliases||[''])[0],n:NM.has((o.aliases||[''])[0])?NM.get((o.aliases||[''])[0]):(o.aliases||[''])[0]+(o.objclass?' · '+o.objclass:'')})):[{o:D,r:D,n:'(whole file)'}];
+  q('.sel').innerHTML=E.map((e,i)=>`<option value="${i}" data-code="${esc(e.a||'')}">${esc(e.n)}</option>`).join('');if(k!==undefined)q('.sel').value=Math.max(0,Math.min(k,E.length-1));draw()}
+ function draw(){const e=E[+q('.sel').value];if(!e){q('.fl').innerHTML='';return}L=[];scan(e.r,[],L,'');const s=q('.qs').value.toLowerCase();
+  q('.fl').innerHTML=L.map((x,n)=>({x,n,t:lab(x)})).filter(y=>y.t.toLowerCase().includes(s)).map(({x,n,t})=>{const v=x.o[x.k],a=`data-n="${n}"`;
+   const inp=x.arr?`<div class="nums">${v.map((z,i)=>`<input type="number" step="any" ${a} data-i="${i}" value="${z}">`).join('')}</div>`:x.str?`<input ${a} value="${esc(v)}">`:`<input type="number" step="any" ${a} value="${v}">`;
+   return `<div class="f"><label>${esc(t)}</label>${inp}</div>`}).join('')||'<p class="mu">No editable values match.</p>';
+  q('.raw').value=JSON.stringify(e.r,null,1);if(extra)extra(D,q('.ex'),draw,fill)}
+ q('.sel').onchange=draw;q('.qs').oninput=draw;
+ q('.fl').oninput=e=>{const t=e.target,x=L[+t.dataset.n];if(!x)return;if(x.arr)x.o[x.k][+t.dataset.i]=+t.value;else x.o[x.k]=x.str?t.value:+t.value};
+ q('.ap').onclick=()=>{try{const e=E[+q('.sel').value],j=JSON.parse(q('.raw').value);if(Array.isArray(e.r)||!j||typeof j!=='object'||Array.isArray(j))throw Error('Raw JSON must be an object');Object.keys(e.r).forEach(k=>delete e.r[k]);Object.assign(e.r,j);draw();m('Applied')}catch(x){m(x.message,1)}};
+ q('.dup').onclick=()=>{if(!Array.isArray(D.objects))return m('Only files with an objects list can be duplicated',1);const i=+q('.sel').value,c=JSON.parse(JSON.stringify(D.objects[i]));if(c.aliases&&c.aliases[0])c.aliases[0]+='_copy';D.objects.splice(i+1,0,c);fill(i+1);m('Duplicated — rename the alias if the game needs unique names')};
+ q('.del').onclick=()=>{if(!Array.isArray(D.objects))return m('Only files with an objects list can delete entries',1);const i=+q('.sel').value;D.objects.splice(i,1);fill(i)};
+ q('.dj').onclick=()=>dl(nm+'.json',JSON.stringify(D,null,2),'application/json');
+ q('.dr').onclick=()=>{try{if(Array.isArray(D))throw Error('RTON needs an object at the top level');dl(nm+'.rton',json2rton(D),'application/octet-stream')}catch(x){m(x.message,1)}};
+ q('.fi').onchange=async e=>{const f=e.target.files[0];if(!f)return;nm=f.name.replace(/\.[^.]+$/,'');
+  try{const b=await readBuf(f);const o=td.decode(b.subarray(0,4))==='RTON'?rton2json(b):JSON.parse(td.decode(b));if(!o||typeof o!=='object')throw Error('File is not a JSON object');D=o;q('.ed').classList.remove('hide');fill(0);m('Loaded '+f.name)}catch(x){m(x.message,1)}};
+ const go=()=>{D=def();nm=host.id.slice(2);q('.ed').classList.remove('hide');fill(0);m('Starter template — edit it, then download')};
+ q('.st').onclick=go;go();host.load=(o,n)=>{D=o;nm=n;q('.ed').classList.remove('hide');fill(0);m('Loaded from the converter')};
+}
+function seedX(D,box,redo){
+ const sb=(D.objects||[]).find(o=>o.objclass==='SeedBankProperties');box.innerHTML='';if(!sb||!sb.objdata)return;
+ const L=sb.objdata.PresetPlantList=sb.objdata.PresetPlantList||[];
+ box.innerHTML='<b>Preset plants (seed bank)</b>'+L.map((p,i)=>`<div class="row"><input data-i="${i}" data-k="PlantType" value="${esc(p.PlantType||'')}" placeholder="plant code name"> Level <input type="number" data-i="${i}" data-k="Level" value="${p.Level===undefined?-1:p.Level}" style="width:64px"><button class="b" data-del="${i}">✕</button></div>`).join('')+'<div class="row"><b>Add plant</b></div><div class="pp"></div>';
+ box.oninput=e=>{const t=e.target;if(t.dataset.k)L[+t.dataset.i][t.dataset.k]=t.type==='number'?+t.value:t.value};
+ box.onclick=e=>{const d=e.target.dataset;if(d.del!==undefined){L.splice(+d.del,1);redo()}};
+ plantAdder(box.querySelector('.pp'),c=>{L.push({Level:-1,PlantType:c});redo()});
+}
+mkEd($('t-level'),'Level editor','Open a level .rton/.json. Seed-bank plants are editable at the top; waves, zombies and lawn modules are editable entry by entry (pick one in the list).',seedX,DEFL);
+mkEd($('t-quest'),'Quest / Event editor','Open an events or quests .rton/.json. The file format is not verified, so this edits any entry\'s values (rewards, dates, counts) generically.',qX,DEFQ);
+mkEd($('t-zombie'),'Zombie editor','A starter zombie list is ready (7 zombies with code names from public sources). Placeholder values, not the game\'s real stats. Type any other code name to add it.',zX,DEFZ);
+
+const tabs=[['conv','RTON ⇄ JSON'],['plant','Plant Editor'],['shop','Shop Editor'],['level','Level Editor'],['quest','Quest / Event Editor'],['zombie','Zombie Editor'],['obb','OBB / Batch']];
+$('nav').innerHTML=tabs.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('');
+$('nav').onclick=e=>{const t=e.target.dataset.t;if(!t)return;
+ tabs.forEach(x=>$('t-'+x[0]).classList.toggle('hide',x[0]!==t));
+ [...$('nav').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t))};
+$('nav').firstChild.click();
+</script></body></html>
