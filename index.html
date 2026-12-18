@@ -162,9 +162,29 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac);vertical-alig
 <tr><td>PlantPowerUps.rton</td><td>Plant Food upgrades</td><td>Same CDN folder</td></tr>
 <tr><td>PlantMastery.rton</td><td>Mastery costs</td><td>Same CDN folder</td></tr>
 <tr><td>Level files (for example egypt1.rton)</td><td>Levels</td><td>CDN folder › <code>LEVELS</code> (create the folder if it is missing)</td></tr>
-<tr><td>Shop, Quest/Event and Zombie files</td><td>Shop, events, zombies</td><td><b>Not verified.</b> The public guides I found do not say. Try the same CDN folder and test one file at a time.</td></tr>
+<tr><td>products.rton</td><td>Shop items and prices</td><td>Same CDN folder (a public free-shopping guide uses <code>CDN.&lt;version&gt;/products.rton</code>)</td></tr>
+<tr><td>Quest/Event and Zombie files</td><td>Events, zombies</td><td><b>Not verified.</b> The public guides I found do not say. Try the same CDN folder and test one file at a time.</td></tr>
 </table></div>
 <p class="mu"><i>game folder</i> is <code>com.ea.game.pvz2_row</code> for the stock game and <code>com.ea.game.pvz2_rfl</code> for the Reflourished mod. <i>version</i> is the number in your CDN folder name, such as <code>CDN.9.4</code>. If your game is not on Android, follow the mod's own guide.</p>
+</div></details>
+<details id="rflhelp"><summary>Reflourished: where every file goes</summary><div>
+<p>Reflourished is a fan-made Android mod of PvZ 2. It installs as its own app, <code>com.ea.game.pvz2_rfl</code>, so its folders are separate from the stock game. Pick <b>Reflourished</b> in the <b>Game</b> box under the tabs and every editor will show these paths for you.</p>
+<ol>
+<li><b>Open the game once</b> so it finishes downloading its data. That creates the <code>CDN</code> folder.</li>
+<li>Open your file manager and go to <b>Android › data › com.ea.game.pvz2_rfl › files › No_Backup</b>. On Android 11 and newer, some file managers cannot open <code>Android/data</code>; use one that can (the system Files app works) and tap <b>Use this folder</b> if it asks.</li>
+<li>Open the <code>CDN.&lt;version&gt;</code> folder inside it. Level pack guides for the mod name it <code>CDN.9.4</code>; use whichever <code>CDN</code> folder you see.</li>
+<li><b>Force-close the game</b>, copy your edited file in, and choose <b>Replace</b>. Then start the game.</li>
+</ol>
+<div style="overflow-x:auto"><table><tr><th>File</th><th>Put it in</th></tr>
+<tr><td>Level files (<code>egypt1.rton</code>, <code>cowboy13.rton</code>)</td><td>No_Backup › CDN.&lt;version&gt; › <code>LEVELS</code> (or <code>levels</code>). Create the folder if it is missing.</td></tr>
+<tr><td>PlantLevels, PlantProperties, PlantPowerUps, PlantMastery (.rton)</td><td>No_Backup › CDN.&lt;version&gt;</td></tr>
+<tr><td>products.rton (shop)</td><td>No_Backup › CDN.&lt;version&gt;. <b>Not confirmed for Reflourished:</b> it follows the stock game's layout, but I found no mod guide that says so. Back up first and test.</td></tr>
+<tr><td>pp.dat (save file)</td><td>No_Backup (replace the existing <code>pp.dat</code>; if your download is named <code>pp(2).dat</code>, rename it to <code>pp.dat</code>)</td></tr>
+<tr><td>OBB file</td><td>Android › obb › <code>com.ea.game.pvz2_rfl</code> (not inside <code>data</code>)</td></tr>
+<tr><td>Quest/Event and Zombie files</td><td><b>Not verified.</b> Try the CDN folder with a backup.</td></tr>
+</table></div>
+<p><b>Level names:</b> the file name decides which level it replaces. <code>egypt1</code> is Ancient Egypt Day 1 and <code>cowboy13</code> is Wild West Day 13. To get the original level back, delete your custom file from the <code>LEVELS</code> folder.</p>
+<p class="mu">If the game crashes or shows nothing after a change, put the original file back. Always keep a copy of every file before you replace it.</p>
 </div></details>
 <details><summary>More notes on where files go</summary><div>
 <p>These locations come from public mod guides and change with the game version and device, so check the guide for your exact build. Always copy the original file somewhere safe first.</p>
@@ -197,6 +217,8 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac);vertical-alig
 </ul></div></details>
 <details><summary>Shop Editor</summary><div>
 <ul>
+<li><b>Real game (products.rton):</b> choose your <code>products.rton</code> in the top box of the Shop tab. Each item shows gem, coin and real-money prices. Edit a price, or open <b>All fields</b>. <b>Copy</b> duplicates an item (change its item name and SKU afterward). <b>Bulk</b> can make every gem or coin item free or change prices, and never touches real-money prices. <b>Download RTON</b>, name it <code>products.rton</code>, and put it in the CDN folder shown at the top of the page. <b>Reset all</b> undoes everything.</li>
+<li>The tools below that line are for a fan-port layout (Plants / Upgrade / Gem / Coin / Zen lists), not the real game.</li>
 <li>Pick a list: Plants, Upgrade, Gem, Coin or Zen. Edit each entry's fields. Price fields are <code>CurrencyType</code> (gem or coin) and <code>CurrencyRequired</code>.</li>
 <li><b>Add a plant to the shop</b> adds a gem-priced plant. <b>Add gems</b> makes a gem pack; choose its price, or use the free buttons.</li>
 <li><b>Bulk:</b> make all free, set a price, multiply prices, or change currency for the current list.</li>
@@ -255,9 +277,18 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac);vertical-alig
 <div id="pfields"></div></div><div id="pm" class="mu"></div></section></div>
 
 <div id="t-shop" class="hide">
-<section><h2>Shop editor (StoreCommodityFeatures-style files)</h2>
+<section id="rs"><h2>Shop editor for PvZ 2 (products.rton)</h2>
+<p class="mu">Edits the real game's store file. Open <code>products.rton</code> from your CDN folder (or its JSON from the converter). Gem and coin prices are listed for every item; open <b>All fields</b> on an item for the rest. Real-money prices are shown but bulk tools never touch them.</p>
+<div class="row"><input type="file" id="rf" accept=".rton,.json"></div>
+<div id="re" class="hide">
+<div class="row"><input id="rq" placeholder="Search item or SKU" size="22"><select id="rt"><option value="all">All items</option><option value="gem">Gem prices</option><option value="coin">Coin prices</option><option value="cash">Real-money items</option><option value="chg">Changed</option></select></div>
+<div class="row"><b>Bulk (items that have a gem or coin price):</b> <select id="rbo"><option value="free">make free</option><option value="gem1">set gem price</option><option value="coin1">set coin price</option><option value="mulg">multiply gem prices</option><option value="mulc">multiply coin prices</option></select> <input id="rbv" size="6" value="1"><button class="b" id="rb">Apply</button></div>
+<div class="row"><button class="b" id="rdj">Download JSON</button><button class="b" id="rdr">Download RTON</button><button class="b" id="rreset">Reset all</button></div>
+<p class="mu">Save the result as <code>products.rton</code> and put it in the CDN folder shown at the top of this page. Keep a backup of the original.</p>
+<div id="rl"></div></div><div id="rm" class="mu"></div></section>
+<section><h2>Fan-port shop editor (StoreCommodityFeatures-style files)</h2>
 <div class="row"><input type="file" id="sf"><button class="b" id="sn">Start empty</button></div>
-<p class="mu">Edits a file with <code>Plants</code>, <code>Upgrade</code>, <code>Gem</code>, <code>Coin</code>, <code>Zen</code> lists of commodities (CommodityType, CommodityName, CurrencyType gem/coin, CurrencyRequired…). This is the only shop format I could find documented, and it belongs to the Gardendless fan port — the real game's shop files may differ. Open one of yours (.rton/.json) and the editor shows whatever fields it has.</p>
+<p class="mu">Edits a file with <code>Plants</code>, <code>Upgrade</code>, <code>Gem</code>, <code>Coin</code>, <code>Zen</code> lists of commodities (CommodityType, CommodityName, CurrencyType gem/coin, CurrencyRequired…). This layout belongs to the Gardendless fan port. For the real game's <code>products.rton</code>, use the editor above. Open one of yours (.rton/.json) and the editor shows whatever fields it has.</p>
 <div id="se" class="hide">
 <div class="row"><select id="sc"></select><button class="b" id="sa">Add entry</button><button class="b" id="sdj">Download JSON</button><button class="b" id="sdr">Download RTON</button></div>
 <div class="row"><b>Bulk (this list):</b> <select id="sbo"><option value="free">make all free</option><option value="set">set price</option><option value="mul">multiply price</option><option value="cur">set currency</option></select> <input id="sbv" size="7" value="1"><button class="b" id="sb">Apply</button></div>
@@ -709,7 +740,7 @@ $('dj').parentNode.insertAdjacentHTML('afterend','<div class="row"><b>Edit this 
 $('dj').parentNode.nextElementSibling.onclick=e=>{const t=e.target.dataset.go;if(!t)return;
  try{const o=JSON.parse($('out').value);if(!o||typeof o!=='object'||Array.isArray(o))throw Error('Convert a file first (the box needs a JSON object)');const rm=cleanObjects(o);if(rm)toast('Removed '+rm+' empty entr'+(rm===1?'y':'ies')+' that the editors cannot show');
   if(t==='plant'){if(!Array.isArray(o.objects))throw Error('This file has no "objects" list, so the plant editor cannot read it');FS[cur]={P:o,O:J(o),U:[]};switchFile(cur,'Loaded your file as '+cur)}
-  else if(t==='shop'){if(!CATS.some(c=>Array.isArray(o[c])))throw Error('No Plants/Upgrade/Gem/Coin/Zen lists in this file');shopOpen(o);sn=lastName}
+  else if(t==='shop'){if(window.prodOpen&&Array.isArray(o.objects)&&o.objects.some(x=>x&&x.objclass==='StoreProductProps')){prodOpen(o,lastName)}else{if(!CATS.some(c=>Array.isArray(o[c])))throw Error('No shop lists or StoreProductProps entries in this file');shopOpen(o);sn=lastName}}
   else $('t-'+t).load(o,lastName);
   document.querySelector('nav button[data-t="'+t+'"]').click()}catch(x){toast(x.message,1)}};
 $('plist').insertAdjacentHTML('afterbegin','<div class="sum" id="psum"></div>');
@@ -854,4 +885,89 @@ $('nav').onclick=e=>{const t=e.target.dataset.t;if(!t)return;
  tabs.forEach(x=>$('t-'+x[0]).classList.toggle('hide',x[0]!==t));
  [...$('nav').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t))};
 $('nav').firstChild.click();
-</script></body></html>
+</script>
+<script>
+(()=>{
+const GAMES={stock:{n:'Stock PvZ 2',pkg:'com.ea.game.pvz2_row'},rfl:{n:'PvZ 2 Reflourished',pkg:'com.ea.game.pvz2_rfl'}};
+let G='stock',gvTab='home';try{G=localStorage.getItem('pvzGame')||'stock'}catch(_){}
+if(!GAMES[G])G='stock';
+const bar=document.createElement('div');bar.id='gvbar';
+bar.style.cssText='margin:8px 0;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);font-size:10.5pt';
+bar.innerHTML='<div class="row"><b>Game:</b> <select id="gv"><option value="stock">Stock PvZ 2</option><option value="rfl">PvZ 2 Reflourished</option></select><span class="mu">Sets the file paths in every editor and the Tutorial.</span></div><div id="gvh" class="mu" style="margin-top:4px"></div>';
+$('nav').insertAdjacentElement('afterend',bar);
+function hint(){
+ const p=GAMES[G].pkg,rf=G==='rfl',b='Files › Android › data › <code>'+p+'</code> › files › No_Backup',cdn=b+' › <code>CDN.&lt;version&gt;</code>';
+ const m={
+  conv:'Put converted files back in the folder they came from, usually '+cdn+'.',
+  plant:'<b>PlantLevels, PlantProperties, PlantPowerUps, PlantMastery (.rton)</b> go in '+cdn+'.',
+  shop:'<b>products.rton</b> goes in '+cdn+(rf?'. <i>Not confirmed for Reflourished: it follows the stock layout, so back up first and test.</i>':'.'),
+  level:'<b>Level files</b> (like <code>egypt1.rton</code>) go in '+cdn+' › <code>LEVELS</code> (or <code>levels</code>; create it if missing).'+(rf?' The file name picks the level it replaces: egypt1 = Ancient Egypt Day 1, cowboy13 = Wild West Day 13.':''),
+  quest:'<b>Not verified.</b> No guide I found says where event files go. Try '+cdn+' with a backup.',
+  obb:'OBB files go in Files › Android › obb › <code>'+p+'</code>.'
+ };
+ $('gvh').innerHTML=m[gvTab]||'Pick Stock or Reflourished above. The path for each editor shows here.';
+ const r=$('rflhelp');if(r)r.open=rf;
+}
+$('gv').value=G;
+$('gv').onchange=()=>{G=$('gv').value;try{localStorage.setItem('pvzGame',G)}catch(_){}hint();toast('Paths now show '+GAMES[G].n)};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('nav button[data-t]');if(b){gvTab=b.dataset.t;hint()}},true);
+hint();
+
+// ===== Real game shop editor (products.rton) =====
+let PD=null,PO=null,pn='products',OS=new WeakMap();
+const isP=o=>o&&o.objclass==='StoreProductProps'&&o.objdata&&typeof o.objdata==='object';
+const rmsg=(t,e)=>{$('rm').textContent=t;$('rm').className=e?'err':'mu'};
+const num=v=>{const x=parseFloat(v);return isNaN(x)?0:x};
+window.prodOpen=(o,name)=>{
+ if(!o||!Array.isArray(o.objects)||!o.objects.some(isP))throw Error('No StoreProductProps entries found. This is not a products file.');
+ PD=o;PO=JSON.parse(JSON.stringify(o));OS=new WeakMap();PD.objects.forEach(x=>OS.set(x,JSON.stringify(x)));
+ if(name)pn=String(name).replace(/\.[^.]+$/,'')||'products';
+ $('re').classList.remove('hide');prodRender();rmsg(PD.objects.filter(isP).length+' products loaded')};
+const fld=(i,k,v)=>{const a='data-i="'+i+'" data-f="'+esc(k)+'"';
+ const inp=typeof v==='boolean'?'<input type="checkbox" '+a+(v?' checked':'')+'>'
+  :typeof v==='number'?'<input type="number" step="any" '+a+' value="'+v+'">'
+  :typeof v==='string'?'<input '+a+' value="'+esc(v)+'">'
+  :'<textarea '+a+' data-j="1" style="height:60px">'+esc(JSON.stringify(v))+'</textarea>';
+ return '<div class="row"><label style="min-width:150px;font-weight:600">'+esc(k)+'</label>'+inp+'</div>'};
+function prodRender(){
+ const q=$('rq').value.trim().toLowerCase(),t=$('rt').value,rows=[];
+ PD.objects.forEach((o,i)=>{if(!isP(o))return;const d=o.objdata;
+  const hay=(String(d.ObjectItem||'')+' '+String(d.Sku||'')+' '+[].concat(d.Descriptions||[]).join(' ')+' '+[].concat(o.aliases||[]).join(' ')).toLowerCase();
+  if(q&&!hay.includes(q))return;
+  if(t==='gem'&&!num(d.PriceGems))return;if(t==='coin'&&!num(d.PriceCoins))return;if(t==='cash'&&!num(d.Price))return;
+  if(t==='chg'&&OS.get(o)===JSON.stringify(o))return;
+  rows.push(i)});
+ const total=PD.objects.filter(isP).length;
+ $('rl').innerHTML='<p class="mu">'+rows.length+' of '+total+' shown'+(rows.length>100?' (first 100, search to narrow)':'')+'</p>'+rows.slice(0,100).map(i=>{
+  const o=PD.objects[i],d=o.objdata,ch=OS.get(o)!==JSON.stringify(o),a=k=>'data-i="'+i+'" data-f="'+k+'" value="'+esc(d[k]===undefined?'':d[k])+'"';
+  return '<div class="f"'+(ch?' style="outline:2px solid var(--hl)"':'')+'><div class="row"><b>'+esc(d.ObjectItem||'(no item)')+'</b><span class="mu" style="word-break:break-all">'+esc(d.Sku||(o.aliases&&o.aliases[0])||'')+'</span></div>'
+  +'<div class="row"><label>Gems</label><input type="number" min="0" style="width:90px" '+a('PriceGems')+'><label>Coins</label><input type="number" min="0" style="width:90px" '+a('PriceCoins')+'><label>Cash</label><input type="number" step="any" min="0" style="width:80px" '+a('Price')+'></div>'
+  +'<div class="row"><button class="b" data-a="dup" data-i="'+i+'">Copy</button><button class="b" data-a="del" data-i="'+i+'">Delete</button></div>'
+  +'<details><summary>All fields</summary>'+Object.keys(d).map(k=>fld(i,k,d[k])).join('')+'</details></div>'}).join('')}
+$('rf').onchange=async e=>{const f=e.target.files[0];if(!f)return;
+ try{const b=await readBuf(f);const o=td.decode(b.subarray(0,4))==='RTON'?rton2json(b):JSON.parse(td.decode(b));prodOpen(o,f.name)}catch(x){rmsg(x.message,1)}};
+$('rq').oninput=prodRender;$('rt').onchange=prodRender;
+$('rl').oninput=e=>{const t=e.target,f=t.dataset.f;if(f===undefined)return;const o=PD.objects[+t.dataset.i].objdata;
+ if(t.type==='checkbox')o[f]=t.checked;
+ else if(t.dataset.j){try{o[f]=JSON.parse(t.value);t.style.outline=''}catch(_){t.style.outline='2px solid #d33'}}
+ else{const was=o[f];o[f]=typeof was==='number'?num(t.value):(f==='Price'&&was===undefined?num(t.value):t.value)}};
+$('rl').onclick=e=>{const a=e.target.dataset.a;if(!a)return;const i=+e.target.dataset.i;
+ if(a==='dup'){const c=JSON.parse(JSON.stringify(PD.objects[i]));PD.objects.splice(i+1,0,c);rmsg('Copied. Change the item name and SKU of the copy.')}
+ else if(a==='del'){PD.objects.splice(i,1);rmsg('Deleted. Use Reset all to undo.')}
+ prodRender()};
+$('rb').onclick=()=>{const op=$('rbo').value,x=parseFloat($('rbv').value);let n=0;
+ if(op!=='free'&&isNaN(x))return rmsg('Type a number first',1);
+ for(const o of PD.objects){if(!isP(o))continue;const d=o.objdata,hg=num(d.PriceGems)>0,hc=num(d.PriceCoins)>0;if(!hg&&!hc)continue;
+  const put=(k,v)=>{d[k]=typeof d[k]==='number'?v:String(v)};
+  if(op==='free'){if(hg)put('PriceGems',0);if(hc)put('PriceCoins',0);if('IsFree' in d)d.IsFree=true;n++}
+  else if(op==='gem1'){if(hg){put('PriceGems',x);n++}}
+  else if(op==='coin1'){if(hc){put('PriceCoins',x);n++}}
+  else if(op==='mulg'){if(hg){put('PriceGems',Math.round(num(d.PriceGems)*x));n++}}
+  else if(op==='mulc'){if(hc){put('PriceCoins',Math.round(num(d.PriceCoins)*x));n++}}}
+ rmsg(n+' item'+(n===1?'':'s')+' changed',!n);prodRender()};
+$('rreset').onclick=()=>{if(PO)prodOpen(JSON.parse(JSON.stringify(PO)),pn)};
+$('rdj').onclick=()=>dl(pn+'.json',JSON.stringify(PD,null,2));
+$('rdr').onclick=()=>{try{dl(pn+'.rton',json2rton(PD))}catch(e){rmsg(e.message,1)}};
+})();
+</script>
+</body></html>
